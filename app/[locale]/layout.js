@@ -31,7 +31,7 @@ const siteMetadata = {
   },
   zh: {
     title: "ZAP | 日本·柬埔寨·印度尼西亚民宿托管与咨询服务",
-    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）提供日本民宿托管（¥8,000 / 月 / 每个房源（不含税）），管理 2,000 套房源，并提供全球民宿托管、柬埔寨咨询及 ZAP Tours 旅行服务。",
+    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）提供日本民宿托管（¥8,000 / 月 / 每个房源（不含税）），管理 2,000 套房源，并提供全球民宿托管、柬埔寨咨询及 ZAP 旅游服务。",
   },
 };
 
