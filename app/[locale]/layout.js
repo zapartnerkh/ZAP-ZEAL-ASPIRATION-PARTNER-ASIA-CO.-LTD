@@ -23,15 +23,15 @@ export function generateStaticParams() { return locales.map((locale) => ({ local
 const siteMetadata = {
   en: {
     title: "ZAP | Short-Term Rental Management & Consulting in Japan, Cambodia & Indonesia",
-    description: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD. — AI-supported short-term rental and hotel management in Japan at ¥8,000/month per listing (tax included), managing 2,000 listings across Japan, Cambodia & Indonesia.",
+    description: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD. — AI-supported short-term rental and hotel management in Japan at ¥8,000 / month / listing (excluding tax), managing 2,000 listings across Japan, Cambodia & Indonesia.",
   },
   ja: {
     title: "ZAP | 日本・カンボジア・インドネシアの民泊運営代行・コンサルティング",
-    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO.,LTD.）は、日本の民泊・ホテル運営を1リスティングあたり月額8,000円（税込）で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAP Toursも提供しています。",
+    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO.,LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1物件（税別） で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAP Toursも提供しています。",
   },
   zh: {
     title: "ZAP | 日本·柬埔寨·印度尼西亚民宿托管与咨询服务",
-    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）提供日本民宿托管（每套房源每月 8,000 日元，含税），管理 2,000 套房源，并提供全球民宿托管、柬埔寨咨询及 ZAP Tours 旅行服务。",
+    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）提供日本民宿托管（¥8,000 / 月 / 每个房源（不含税）），管理 2,000 套房源，并提供全球民宿托管、柬埔寨咨询及 ZAP Tours 旅行服务。",
   },
 };
 
