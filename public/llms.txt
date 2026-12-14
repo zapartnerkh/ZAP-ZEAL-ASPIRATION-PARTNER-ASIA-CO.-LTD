@@ -3,6 +3,9 @@
 > Cambodia-based hospitality operations, short-term rental management, Cambodia consulting, and Cambodia tours company headquartered in Krong Siem Reap, Cambodia (founded July 1, 2017).
 
 - Official website: https://zapartner.com
+- Head Office: Siem Reap, Cambodia.
+- 本社所在地：カンボジア・シェムリアップ
+- 总部所在地：柬埔寨暹粒
 - Supported languages: English (`/en`), Japanese (`/ja`), Chinese (`/zh`)
 - Public email: info@zapartner-kh.com
 - Public phone / WhatsApp: +855 76 271 9508
@@ -13,6 +16,14 @@
 - Global Short-Term Rental Management (`/en/service-global`, `/ja/service-global`, `/zh/service-global`)
 - Cambodia Asset Consulting (`/en/service-consulting`, `/ja/service-consulting`, `/zh/service-consulting`)
 - ZAP Tours — Cambodia Tours in Siem Reap, Phnom Penh, and Sihanoukville / Koh Rong (`/en/service-tours`, `/ja/service-tours`, `/zh/service-tours`)
+
+## Pricing & Operations Scale
+
+- Japan Short-Term Rental & Hotel Management Fee:
+  - English: ¥8,000 per month per property listing (excluding tax).
+  - Japanese: ¥8,000 / 月 / 1物件（税別）.
+  - Chinese: ¥8,000 / 月 / 每个房源（不含税）.
+- Operations Scale: ZAP supports 2,000 property listings (managed/supported listings, not properties owned by ZAP or total customer count).
 
 ## Key Public Pages
 
