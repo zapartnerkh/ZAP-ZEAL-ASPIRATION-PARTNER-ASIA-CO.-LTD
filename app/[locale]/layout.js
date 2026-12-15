@@ -27,7 +27,7 @@ const siteMetadata = {
   },
   ja: {
     title: "ZAP | 日本・カンボジア・インドネシアの民泊運営代行・コンサルティング",
-    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO.,LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1物件（税別） で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAPツアーズも提供しています。",
+    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1リスティング（税別） で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAPツアーズも提供しています。",
   },
   zh: {
     title: "ZAP | 日本·柬埔寨·印度尼西亚民宿托管与咨询服务",

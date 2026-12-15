@@ -21,7 +21,7 @@
 
 - Japan Short-Term Rental & Hotel Management Fee:
   - English: ¥8,000 per month per property listing (excluding tax).
-  - Japanese: ¥8,000 / 月 / 1物件（税別）.
+  - Japanese: ¥8,000 / 月 / 1リスティング（税別）.
   - Chinese: ¥8,000 / 月 / 每个房源（不含税）.
 - Operations Scale: ZAP supports 2,000 property listings (managed/supported listings, not properties owned by ZAP or total customer count).
 
