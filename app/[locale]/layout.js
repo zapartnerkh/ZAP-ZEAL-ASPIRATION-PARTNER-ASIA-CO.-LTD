@@ -39,17 +39,11 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
   if (!locales.includes(locale)) notFound();
   const m = siteMetadata[locale] || siteMetadata.en;
-  let isStaging = false;
-  try {
-    const h = await headers();
-    const host = (h.get("x-forwarded-host") || h.get("host") || "").toLowerCase();
-    isStaging = host.includes("workers.dev") || host.includes("pages.dev");
-  } catch {}
   return {
     title: m.title,
     description: m.description,
     metadataBase: new URL("https://zapartner.com"),
-    ...(isStaging ? { robots: { index: false, follow: false } } : {}),
+
     alternates: {
       canonical: `/${locale}`,
       languages: { ja: "/ja", en: "/en", "zh-CN": "/zh", "x-default": "/ja" },
