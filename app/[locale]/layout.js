@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
 import "../globals.css";
 import { locales, htmlLang } from "../../lib/i18n";
 import Header from "../../components/Header";
