@@ -119,6 +119,9 @@
   </div>
 
   <script>
+    const APPS_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbwZvwZ3I2Hx6ayiXF66V6O8JAVN6LI3VLzSlKa_TdiJDUuG5zXTZ0Upa6zQpuNOMA6knA/exec";
+
     const dobInput = document.getElementById("dob");
     const ageInput = document.getElementById("age");
     dobInput.addEventListener("change", () => {
@@ -201,14 +204,22 @@
           ...photoData
         };
 
-        const res = await fetch("/api/register", {
+        const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
         });
 
-        const result = await res.json();
-        if (!res.ok || !result.ok) {
+        const text = await res.text();
+        let result = {};
+        try {
+          result = text ? JSON.parse(text) : { ok: res.ok };
+        } catch {
+          result = { ok: res.ok };
+        }
+
+        if (!res.ok || result.ok === false) {
           throw new Error(result.error || "提交失败 / Submission failed");
         }
 
