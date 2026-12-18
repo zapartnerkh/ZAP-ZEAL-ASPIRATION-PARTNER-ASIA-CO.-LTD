@@ -1,13 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>住宿登记 / Guest Registration | ZAP Partner</title>
+  <title>Guest Registration | Neyagawa</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", sans-serif; }
     body { margin: 0; background: #f4f6f8; color: #1f2937; padding: 20px; }
     .card { max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+    .lang-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+    .lang-btn {
+      width: auto; margin: 0; padding: 6px 12px; font-size: 13px; font-weight: 600;
+      border: 1px solid #d1d5db; background: #fff; color: #374151; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
     h1 { margin: 0 0 6px; font-size: 22px; }
     .sub { margin: 0 0 20px; color: #4b5563; font-size: 14px; line-height: 1.5; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -16,8 +22,8 @@
     .hint { font-weight: 400; color: #6b7280; font-size: 12px; }
     input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #fff; }
     input:focus, select:focus { outline: none; border-color: #2563eb; }
-    button { width: 100%; margin-top: 20px; padding: 13px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
-    button:disabled { background: #93c5fd; cursor: not-allowed; }
+    button[type="submit"] { width: 100%; margin-top: 20px; padding: 13px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+    button[type="submit"]:disabled { background: #93c5fd; cursor: not-allowed; }
     .status { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 14px; display: none; line-height: 1.5; }
     .ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
@@ -26,94 +32,108 @@
 </head>
 <body>
   <div class="card">
-    <h1>住宿登记表 / Guest Registration</h1>
-    <p class="sub">
-      请填写入住信息并上传护照照片。无需翻墙（VPN）。<br />
-      Please fill in your stay details and upload a passport photo.
-    </p>
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    </div>
+
+    <h1 id="t-title">Neyagawa Guest Registration</h1>
+    <p class="sub" id="t-sub">Please select your property, fill in your stay details, and upload a clear photo of your passport.</p>
 
     <form id="regForm">
       <div class="grid">
-        <div>
-          <label>您的邮箱 / Your Email <span class="hint">(选填)</span></label>
-          <input type="email" name="respondentEmail" placeholder="name@example.com" />
-        </div>
-
-        <div>
-          <label>入住人姓名 / Guest Name * <span class="hint">(宿泊者氏名)</span></label>
-          <input type="text" name="guestName" required placeholder="ZHANG SAN" />
-        </div>
-
-        <div>
-          <label>出生日期 / Date of Birth * <span class="hint">(生年月日)</span></label>
-          <input type="date" name="dob" id="dob" required />
-        </div>
-
-        <div>
-          <label>年龄 / Age * <span class="hint">(年齢)</span></label>
-          <input type="number" name="age" id="age" min="0" max="120" required />
-        </div>
-
         <div class="full">
-          <label>现住址 / Current Address * <span class="hint">(宿泊者住所)</span></label>
-          <input type="text" name="address" required placeholder="City, Province / Street Address" />
-        </div>
-
-        <div>
-          <label>职业 / Occupation * <span class="hint">(宿泊者職業)</span></label>
-          <input type="text" name="occupation" required placeholder="Company employee / Student / etc." />
-        </div>
-
-        <div>
-          <label>入住人邮箱 / Guest Email * <span class="hint">(宿泊者メールアドレス)</span></label>
-          <input type="email" name="guestEmail" required placeholder="guest@example.com" />
-        </div>
-
-        <div>
-          <label>入住日期 / Check-in Date * <span class="hint">(チェックイン日)</span></label>
-          <input type="date" name="checkin" required />
-        </div>
-
-        <div>
-          <label>退房日期 / Check-out Date * <span class="hint">(チェックアウト日)</span></label>
-          <input type="date" name="checkout" required />
-        </div>
-
-        <div>
-          <label>前泊地 / Previous Stay <span class="hint">(前泊地)</span></label>
-          <input type="text" name="prevStay" placeholder="Previous city or hotel" />
-        </div>
-
-        <div>
-          <label>下一目的地 / Next Stay <span class="hint">(行先地)</span></label>
-          <input type="text" name="nextStay" placeholder="Next city or hotel" />
-        </div>
-
-        <div>
-          <label>国籍 / Nationality * <span class="hint">(国籍)</span></label>
-          <input type="text" name="nationality" required value="China" />
-        </div>
-
-        <div>
-          <label>在日本是否有住所 / Domicile in Japan * <span class="hint">(日本に住所を有しますか)</span></label>
-          <select name="domicileJapan" required>
-            <option value="いいえ" selected>いいえ / 否 / No</option>
-            <option value="はい">はい / 是 / Yes</option>
+          <label for="property" id="t-property">Property / Room *</label>
+          <select id="property" name="property" required>
+            <option value="" id="t-prop-placeholder">-- Select Property --</option>
+            <option value="Neyagawa 5F">Neyagawa 5F</option>
+            <option value="Neyagawa 4F">Neyagawa 4F</option>
+            <option value="Neyagawa 3F">Neyagawa 3F</option>
+            <option value="Neyagawa 2F">Neyagawa 2F</option>
           </select>
         </div>
 
         <div>
-          <label>护照号码 / Passport Number * <span class="hint">(旅券番号)</span></label>
-          <input type="text" name="passportNo" required placeholder="E12345678" />
+          <label for="yourEmail" id="t-yourEmail">Your Email <span class="hint">(Optional)</span></label>
+          <input type="email" id="yourEmail" name="yourEmail" placeholder="name@example.com" />
+        </div>
+
+        <div>
+          <label for="guestName" id="t-guestName">Guest Name *</label>
+          <input type="text" id="guestName" name="guestName" placeholder="ZHANG SAN" required />
+        </div>
+
+        <div>
+          <label for="dob" id="t-dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <div>
+          <label for="age" id="t-age">Age *</label>
+          <input type="number" id="age" name="age" min="0" max="120" required />
         </div>
 
         <div class="full">
-          <label>护照照片 / Passport Photo * <span class="hint">(パスポート写真)</span></label>
-          <input type="file" name="passportPhoto" id="passportPhoto" accept="image/*" required />
+          <label for="address" id="t-address">Current Address *</label>
+          <input type="text" id="address" name="address" placeholder="City, Province / Street Address" required />
+        </div>
+
+        <div>
+          <label for="occupation" id="t-occupation">Occupation *</label>
+          <input type="text" id="occupation" name="occupation" placeholder="Company employee / Student / etc." required />
+        </div>
+
+        <div>
+          <label for="guestEmail" id="t-guestEmail">Guest Email *</label>
+          <input type="email" id="guestEmail" name="guestEmail" placeholder="guest@example.com" required />
+        </div>
+
+        <div>
+          <label for="checkIn" id="t-checkIn">Check-in Date *</label>
+          <input type="date" id="checkIn" name="checkIn" required />
+        </div>
+
+        <div>
+          <label for="checkOut" id="t-checkOut">Check-out Date *</label>
+          <input type="date" id="checkOut" name="checkOut" required />
+        </div>
+
+        <div>
+          <label for="prevStay" id="t-prevStay">Previous Stay</label>
+          <input type="text" id="prevStay" name="prevStay" placeholder="Previous city or hotel" />
+        </div>
+
+        <div>
+          <label for="nextStay" id="t-nextStay">Next Stay</label>
+          <input type="text" id="nextStay" name="nextStay" placeholder="Next city or hotel" />
+        </div>
+
+        <div>
+          <label for="nationality" id="t-nationality">Nationality *</label>
+          <input type="text" id="nationality" name="nationality" value="China" required />
+        </div>
+
+        <div>
+          <label for="domicileJapan" id="t-domicile">Domicile in Japan? *</label>
+          <select id="domicileJapan" name="domicileJapan" required>
+            <option value="いいえ / 否 / No" id="t-no">No</option>
+            <option value="はい / 是 / Yes" id="t-yes">Yes</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="passportNumber" id="t-passportNum">Passport Number *</label>
+          <input type="text" id="passportNumber" name="passportNumber" placeholder="E12345678" required />
+        </div>
+
+        <div class="full">
+          <label for="passportPhoto" id="t-passportPhoto">Passport Photo *</label>
+          <input type="file" id="passportPhoto" name="passportPhoto" accept="image/*" required />
         </div>
       </div>
 
-      <button type="submit" id="submitBtn">提交登记 / Submit Registration</button>
+      <button type="submit" id="submitBtn">Submit Registration</button>
       <div id="statusBox" class="status"></div>
     </form>
   </div>
@@ -121,6 +141,131 @@
   <script>
     const APPS_SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbx2O_58m-Mxv_PDJoNtCzaEbPRh88b3YdJc2Hbf_xuVmbCHTtU63jVU5ciMmyDUQwGe/exec";
+
+    const translations = {
+      en: {
+        pageTitle: "Guest Registration | Neyagawa",
+        title: "Neyagawa Guest Registration",
+        sub: "Please select your property, fill in your stay details, and upload a clear photo of your passport.",
+        property: "Property / Room *",
+        propPlaceholder: "-- Select Property --",
+        yourEmail: 'Your Email <span class="hint">(Optional)</span>',
+        guestName: "Guest Name *",
+        dob: "Date of Birth *",
+        age: "Age *",
+        address: "Current Address *",
+        occupation: "Occupation *",
+        guestEmail: "Guest Email *",
+        checkIn: "Check-in Date *",
+        checkOut: "Check-out Date *",
+        prevStay: "Previous Stay",
+        nextStay: "Next Stay",
+        nationality: "Nationality *",
+        domicile: "Domicile in Japan? *",
+        yes: "Yes",
+        no: "No",
+        passportNum: "Passport Number *",
+        passportPhoto: "Passport Photo *",
+        submit: "Submit Registration",
+        submitting: "Submitting, please wait...",
+        success: "Registration submitted successfully! Thank you.",
+        fail: "Submission failed: "
+      },
+      zh: {
+        pageTitle: "住宿登记表 | Neyagawa",
+        title: "Neyagawa 住宿登记表",
+        sub: "请选择您入住的房间，填写住宿信息并上传清晰的护照照片。",
+        property: "入住房间 / 房源 *",
+        propPlaceholder: "-- 请选择房间 --",
+        yourEmail: '您的邮箱 <span class="hint">(选填)</span>',
+        guestName: "入住人姓名 *",
+        dob: "出生日期 *",
+        age: "年龄 *",
+        address: "现住址 *",
+        occupation: "职业 *",
+        guestEmail: "入住人邮箱 *",
+        checkIn: "入住日期 *",
+        checkOut: "退房日期 *",
+        prevStay: "前泊地",
+        nextStay: "下一目的地",
+        nationality: "国籍 *",
+        domicile: "在日本是否有住所 *",
+        yes: "是",
+        no: "否",
+        passportNum: "护照号码 *",
+        passportPhoto: "护照照片 *",
+        submit: "提交登记",
+        submitting: "正在提交，请稍候...",
+        success: "登记提交成功！感谢您的配合。",
+        fail: "提交失败："
+      },
+      ja: {
+        pageTitle: "宿泊者名簿 | Neyagawa",
+        title: "Neyagawa 宿泊者名簿",
+        sub: "ご宿泊の物件を選択し、必要事項のご入力とパスポート写真のアップロードをお願いいたします。",
+        property: "宿泊施設 / 部屋 *",
+        propPlaceholder: "-- 部屋を選択してください --",
+        yourEmail: 'ご担当者メールアドレス <span class="hint">(任意)</span>',
+        guestName: "宿泊者氏名 *",
+        dob: "生年月日 *",
+        age: "年齢 *",
+        address: "宿泊者住所 *",
+        occupation: "宿泊者職業 *",
+        guestEmail: "宿泊者メールアドレス *",
+        checkIn: "チェックイン日 *",
+        checkOut: "チェックアウト日 *",
+        prevStay: "前泊地",
+        nextStay: "行先地",
+        nationality: "国籍 *",
+        domicile: "日本に住所を有しますか *",
+        yes: "はい",
+        no: "いいえ",
+        passportNum: "旅券番号 *",
+        passportPhoto: "パスポート写真 *",
+        submit: "送信する",
+        submitting: "送信中です。しばらくお待ちください...",
+        success: "ご登録が完了しました。ありがとうございます。",
+        fail: "送信に失敗しました："
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.title = t.pageTitle;
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-sub").textContent = t.sub;
+      document.getElementById("t-property").textContent = t.property;
+      document.getElementById("t-prop-placeholder").textContent = t.propPlaceholder;
+      document.getElementById("t-yourEmail").innerHTML = t.yourEmail;
+      document.getElementById("t-guestName").textContent = t.guestName;
+      document.getElementById("t-dob").textContent = t.dob;
+      document.getElementById("t-age").textContent = t.age;
+      document.getElementById("t-address").textContent = t.address;
+      document.getElementById("t-occupation").textContent = t.occupation;
+      document.getElementById("t-guestEmail").textContent = t.guestEmail;
+      document.getElementById("t-checkIn").textContent = t.checkIn;
+      document.getElementById("t-checkOut").textContent = t.checkOut;
+      document.getElementById("t-prevStay").textContent = t.prevStay;
+      document.getElementById("t-nextStay").textContent = t.nextStay;
+      document.getElementById("t-nationality").textContent = t.nationality;
+      document.getElementById("t-domicile").textContent = t.domicile;
+      document.getElementById("t-yes").textContent = t.yes;
+      document.getElementById("t-no").textContent = t.no;
+      document.getElementById("t-passportNum").textContent = t.passportNum;
+      document.getElementById("t-passportPhoto").textContent = t.passportPhoto;
+      document.getElementById("submitBtn").textContent = t.submit;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
 
     const dobInput = document.getElementById("dob");
     const ageInput = document.getElementById("age");
@@ -137,10 +282,10 @@
     function compressImageToBase64(file, maxWidth = 1600, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error("无法读取图片 / Failed to read image"));
+        reader.onerror = () => reject(new Error("Failed to read image"));
         reader.onload = () => {
           const img = new Image();
-          img.onerror = () => reject(new Error("图片格式无效 / Invalid image"));
+          img.onerror = () => reject(new Error("Invalid image file"));
           img.onload = () => {
             let { width, height } = img;
             if (width > maxWidth) {
@@ -150,15 +295,12 @@
             const canvas = document.createElement("canvas");
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            const base64 = dataUrl.split(",")[1] || "";
-            const cleanName = (file.name || "passport.jpg").replace(/\.[^.]+$/, "") + ".jpg";
             resolve({
-              passportPhotoBase64: base64,
-              passportPhotoName: cleanName,
-              passportPhotoMime: "image/jpeg"
+              photoBase64: dataUrl.split(",")[1],
+              photoName: (file.name || "passport.jpg").replace(/\.[^.]+$/, "") + ".jpg",
+              photoMime: "image/jpeg"
             });
           };
           img.src = reader.result;
@@ -167,40 +309,41 @@
       });
     }
 
-    const form = document.getElementById("regForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusBox = document.getElementById("statusBox");
-
-    form.addEventListener("submit", async (e) => {
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const t = translations[currentLang];
+      const form = e.target;
+      const btn = document.getElementById("submitBtn");
+      const statusBox = document.getElementById("statusBox");
+
+      btn.disabled = true;
+      btn.textContent = t.submitting;
       statusBox.className = "status";
       statusBox.style.display = "none";
-      submitBtn.disabled = true;
-      submitBtn.textContent = "正在提交 / Submitting...";
 
       try {
         const fileInput = document.getElementById("passportPhoto");
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) throw new Error("请选择护照照片 / Please select a passport photo");
-
-        const photoData = await compressImageToBase64(file);
-        const fd = new FormData(form);
+        let photoData = {};
+        if (fileInput.files && fileInput.files[0]) {
+          photoData = await compressImageToBase64(fileInput.files[0]);
+        }
 
         const payload = {
-          respondentEmail: (fd.get("respondentEmail") || "").toString().trim(),
-          guestName: (fd.get("guestName") || "").toString().trim(),
-          dob: (fd.get("dob") || "").toString().trim(),
-          age: (fd.get("age") || "").toString().trim(),
-          address: (fd.get("address") || "").toString().trim(),
-          occupation: (fd.get("occupation") || "").toString().trim(),
-          guestEmail: (fd.get("guestEmail") || "").toString().trim(),
-          checkin: (fd.get("checkin") || "").toString().trim(),
-          checkout: (fd.get("checkout") || "").toString().trim(),
-          prevStay: (fd.get("prevStay") || "").toString().trim(),
-          nextStay: (fd.get("nextStay") || "").toString().trim(),
-          nationality: (fd.get("nationality") || "").toString().trim(),
-          domicileJapan: (fd.get("domicileJapan") || "いいえ").toString().trim(),
-          passportNo: (fd.get("passportNo") || "").toString().trim(),
+          property: form.property.value.trim(),
+          yourEmail: form.yourEmail.value.trim(),
+          guestName: form.guestName.value.trim(),
+          dob: form.dob.value,
+          age: form.age.value,
+          address: form.address.value.trim(),
+          occupation: form.occupation.value.trim(),
+          guestEmail: form.guestEmail.value.trim(),
+          checkIn: form.checkIn.value,
+          checkOut: form.checkOut.value,
+          prevStay: form.prevStay.value.trim(),
+          nextStay: form.nextStay.value.trim(),
+          nationality: form.nationality.value.trim(),
+          domicileJapan: form.domicileJapan.value,
+          passportNumber: form.passportNumber.value.trim(),
           ...photoData
         };
 
@@ -212,26 +355,23 @@
         });
 
         const text = await res.text();
-        let result = {};
-        try {
-          result = text ? JSON.parse(text) : { ok: res.ok };
-        } catch {
-          result = { ok: res.ok };
+        let data;
+        try { data = JSON.parse(text); } catch { data = { ok: res.ok }; }
+
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || "Server error");
         }
 
-        if (!res.ok || result.ok === false) {
-          throw new Error(result.error || "提交失败 / Submission failed");
-        }
-
-        form.reset();
+        statusBox.textContent = t.success;
         statusBox.className = "status ok";
-        statusBox.textContent = "提交成功！感谢您的登记。/ Registration submitted successfully!";
+        form.reset();
+        document.getElementById("nationality").value = "China";
       } catch (err) {
+        statusBox.textContent = t.fail + err.message;
         statusBox.className = "status err";
-        statusBox.textContent = "错误 / Error: " + (err.message || "请稍后再试 / Please try again");
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "提交登记 / Submit Registration";
+        btn.disabled = false;
+        btn.textContent = translations[currentLang].submit;
       }
     });
   </script>
