@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guest Registration | Tabata</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2937; padding: 20px; }
+    .card { max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+    .lang-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+    .lang-btn {
+      width: auto; margin: 0; padding: 6px 12px; font-size: 13px; font-weight: 600;
+      border: 1px solid #d1d5db; background: #fff; color: #374151; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { margin: 0 0 20px; color: #4b5563; font-size: 14px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #111827; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #fff; }
+    input:focus, select:focus { outline: none; border-color: #2563eb; }
+    .hidden { display: none; }
+    button[type="submit"] { width: 100%; margin-top: 20px; padding: 13px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+    button[type="submit"]:disabled { background: #93c5fd; cursor: not-allowed; }
+    .status { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 14px; display: none; line-height: 1.5; }
+    .ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+    </div>
+
+    <h1 id="t-title">Tabata Guest Registration</h1>
+    <p class="sub" id="t-sub">Please confirm your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.</p>
+
+    <form id="regForm" autocomplete="off">
+      <div class="grid">
+        <div>
+          <label for="property" id="t-property">Property / Room *</label>
+          <select id="property" name="property" required>
+            <option value="" id="t-prop-placeholder">-- Select Property --</option>
+            <option value="Tabata" selected>Tabata</option>
+            <option value="Villa CANGGU Osaka/Baika Modern Bali Style">Villa CANGGU Osaka/Baika Modern Bali Style</option>
+            <option value="Villa CANGGU Osaka/Takami Modern Bali Style">Villa CANGGU Osaka/Takami Modern Bali Style</option>
+            <option value="ブランシエラ那覇開南プレミスト／BRANCHERA NAHA KAINAN PREMIST 1502">ブランシエラ那覇開南プレミスト／BRANCHERA NAHA KAINAN PREMIST 1502</option>
+            <option value="寝屋川5階／Neyagawa 5th floor">寝屋川5階／Neyagawa 5th floor</option>
+            <option value="寝屋川1階／Neyagawa 1st floor">寝屋川1階／Neyagawa 1st floor</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="guestType" id="t-guestType">Do you live in Japan? *</label>
+          <select id="guestType" name="guestType" required>
+            <option value="foreign" id="t-type-foreign">No — Overseas / Foreign Guest (Passport required)</option>
+            <option value="japan" id="t-type-japan">Yes — Japan Guest / Resident (No passport needed)</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="guestName" id="t-guestName">Guest Name *</label>
+          <input type="text" id="guestName" name="guestName" placeholder="ZHANG SAN / 山田 太郎" required />
+        </div>
+
+        <div>
+          <label for="dob" id="t-dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <div>
+          <label for="age" id="t-age">Age *</label>
+          <input type="number" id="age" name="age" min="0" max="120" required />
+        </div>
+
+        <div class="full">
+          <label for="address" id="t-address">Current Address *</label>
+          <input type="text" id="address" name="address" placeholder="City, Province / Street Address" required />
+        </div>
+
+        <div>
+          <label for="occupation" id="t-occupation">Occupation *</label>
+          <input type="text" id="occupation" name="occupation" placeholder="Company employee / Student / etc." required />
+        </div>
+
+        <div>
+          <label for="guestEmail" id="t-guestEmail">Guest Email *</label>
+          <input type="email" id="guestEmail" name="guestEmail" placeholder="guest@example.com" required />
+        </div>
+
+        <div>
+          <label for="checkIn" id="t-checkIn">Check-in Date *</label>
+          <input type="date" id="checkIn" name="checkIn" required />
+        </div>
+
+        <div>
+          <label for="checkOut" id="t-checkOut">Check-out Date *</label>
+          <input type="date" id="checkOut" name="checkOut" required />
+        </div>
+
+        <div>
+          <label for="prevStay" id="t-prevStay">Previous Stay</label>
+          <input type="text" id="prevStay" name="prevStay" placeholder="Previous city or hotel" />
+        </div>
+
+        <div>
+          <label for="nextStay" id="t-nextStay">Next Stay</label>
+          <input type="text" id="nextStay" name="nextStay" placeholder="Next city or hotel" />
+        </div>
+
+        <div class="full">
+          <label for="nationality" id="t-nationality">Nationality *</label>
+          <input type="text" id="nationality" name="nationality" value="" placeholder="e.g. Japan, China, USA" autocomplete="off" required />
+        </div>
+
+        <div class="full" id="passportNumWrap">
+          <label for="passportNumber" id="t-passportNum">Passport Number *</label>
+          <input type="text" id="passportNumber" name="passportNumber" placeholder="E12345678" required />
+        </div>
+
+        <div class="full" id="passportPhotoWrap">
+          <label for="passportPhoto" id="t-passportPhoto">Passport Photo *</label>
+          <input type="file" id="passportPhoto" name="passportPhoto" accept="image/*" required />
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Submit Registration</button>
+      <div id="statusBox" class="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbx2O_58m-Mxv_PDJoNtCzaEbPRh88b3YdJc2Hbf_xuVmbCHTtU63jVU5ciMmyDUQwGe/exec";
+
+    const translations = {
+      en: {
+        pageTitle: "Guest Registration | Tabata",
+        title: "Tabata Guest Registration",
+        sub: "Please confirm your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.",
+        property: "Property / Room *",
+        propPlaceholder: "-- Select Property --",
+        guestType: "Do you live in Japan? *",
+        typeForeign: "No — Overseas / Foreign Guest (Passport required)",
+        typeJapan: "Yes — Japan Guest / Resident (No passport needed)",
+        guestName: "Guest Name *",
+        dob: "Date of Birth *",
+        age: "Age *",
+        address: "Current Address *",
+        occupation: "Occupation *",
+        guestEmail: "Guest Email *",
+        checkIn: "Check-in Date *",
+        checkOut: "Check-out Date *",
+        prevStay: "Previous Stay",
+        nextStay: "Next Stay",
+        nationality: "Nationality *",
+        nationalityPlaceholder: "e.g. Japan, China, USA",
+        passportNum: "Passport Number *",
+        passportPhoto: "Passport Photo *",
+        submit: "Submit Registration",
+        submitting: "Submitting, please wait...",
+        success: "Registration submitted successfully! Thank you.",
+        fail: "Submission failed: "
+      },
+      zh: {
+        pageTitle: "住宿登记表 | Tabata",
+        title: "Tabata 住宿登记表",
+        sub: "请确认房源及是否居住在日本，填写住宿信息；海外住客需上传护照照片，日本住客无需上传。",
+        property: "入住房间 / 房源 *",
+        propPlaceholder: "-- 请选择房间 --",
+        guestType: "您是否居住在日本？ *",
+        typeForeign: "否 — 海外/外国住客（需护照）",
+        typeJapan: "是 — 日本住客/居民（无需护照）",
+        guestName: "入住人姓名 *",
+        dob: "出生日期 *",
+        age: "年龄 *",
+        address: "现住址 *",
+        occupation: "职业 *",
+        guestEmail: "入住人邮箱 *",
+        checkIn: "入住日期 *",
+        checkOut: "退房日期 *",
+        prevStay: "前泊地",
+        nextStay: "下一目的地",
+        nationality: "国籍 *",
+        nationalityPlaceholder: "例如：日本、中国、美国",
+        passportNum: "护照号码 *",
+        passportPhoto: "护照照片 *",
+        submit: "提交登记",
+        submitting: "正在提交，请稍候...",
+        success: "登记提交成功！感谢您的配合。",
+        fail: "提交失败："
+      },
+      ja: {
+        pageTitle: "宿泊者名簿 | Tabata",
+        title: "Tabata 宿泊者名簿",
+        sub: "物件と日本在住の有無をご確認のうえ、必要事項をご入力ください。日本在住・日本人ゲストはパスポート不要です。",
+        property: "宿泊施設 / 部屋 *",
+        propPlaceholder: "-- 部屋を選択してください --",
+        guestType: "居住地は日本ですか？ *",
+        typeForeign: "いいえ — 海外ゲスト（パスポート必要）",
+        typeJapan: "はい — 日本ゲスト・在住者（パスポート不要）",
+        guestName: "宿泊者氏名 *",
+        dob: "生年月日 *",
+        age: "年齢 *",
+        address: "宿泊者住所 *",
+        occupation: "宿泊者職業 *",
+        guestEmail: "宿泊者メールアドレス *",
+        checkIn: "チェックイン日 *",
+        checkOut: "チェックアウト日 *",
+        prevStay: "前泊地",
+        nextStay: "行先地",
+        nationality: "国籍 *",
+        nationalityPlaceholder: "例：日本、中国、アメリカ",
+        passportNum: "旅券番号 *",
+        passportPhoto: "パスポート写真 *",
+        submit: "送信する",
+        submitting: "送信中です。しばらくお待ちください...",
+        success: "ご登録が完了しました。ありがとうございます。",
+        fail: "送信に失敗しました："
+      }
+    };
+
+    let currentLang = "en";
+    const guestTypeSelect = document.getElementById("guestType");
+    const nationalityInput = document.getElementById("nationality");
+    const passportNumWrap = document.getElementById("passportNumWrap");
+    const passportPhotoWrap = document.getElementById("passportPhotoWrap");
+    const passportNumInput = document.getElementById("passportNumber");
+    const passportPhotoInput = document.getElementById("passportPhoto");
+
+    function syncGuestTypeFields() {
+      const isJapan = guestTypeSelect.value === "japan";
+      passportNumWrap.classList.toggle("hidden", isJapan);
+      passportPhotoWrap.classList.toggle("hidden", isJapan);
+      passportNumInput.required = !isJapan;
+      passportPhotoInput.required = !isJapan;
+
+      if (isJapan) {
+        passportNumInput.value = "";
+        passportPhotoInput.value = "";
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.title = t.pageTitle;
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-sub").textContent = t.sub;
+      document.getElementById("t-property").textContent = t.property;
+      document.getElementById("t-prop-placeholder").textContent = t.propPlaceholder;
+      document.getElementById("t-guestType").textContent = t.guestType;
+      document.getElementById("t-type-foreign").textContent = t.typeForeign;
+      document.getElementById("t-type-japan").textContent = t.typeJapan;
+      document.getElementById("t-guestName").textContent = t.guestName;
+      document.getElementById("t-dob").textContent = t.dob;
+      document.getElementById("t-age").textContent = t.age;
+      document.getElementById("t-address").textContent = t.address;
+      document.getElementById("t-occupation").textContent = t.occupation;
+      document.getElementById("t-guestEmail").textContent = t.guestEmail;
+      document.getElementById("t-checkIn").textContent = t.checkIn;
+      document.getElementById("t-checkOut").textContent = t.checkOut;
+      document.getElementById("t-prevStay").textContent = t.prevStay;
+      document.getElementById("t-nextStay").textContent = t.nextStay;
+      document.getElementById("t-nationality").textContent = t.nationality;
+      nationalityInput.placeholder = t.nationalityPlaceholder;
+      document.getElementById("t-passportNum").textContent = t.passportNum;
+      document.getElementById("t-passportPhoto").textContent = t.passportPhoto;
+      document.getElementById("submitBtn").textContent = t.submit;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    guestTypeSelect.addEventListener("change", syncGuestTypeFields);
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    const dobInput = document.getElementById("dob");
+    const ageInput = document.getElementById("age");
+    dobInput.addEventListener("change", () => {
+      if (!dobInput.value) return;
+      const birth = new Date(dobInput.value + "T00:00:00");
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+      if (age >= 0 && age <= 120) ageInput.value = age;
+    });
+
+    function compressImageToBase64(file, maxWidth = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Failed to read image"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({
+              photoBase64: dataUrl.split(",")[1],
+              photoName: (file.name || "passport.jpg").replace(/\.[^.]+$/, "") + ".jpg",
+              photoMime: "image/jpeg"
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = translations[currentLang];
+      const form = e.target;
+      const btn = document.getElementById("submitBtn");
+      const statusBox = document.getElementById("statusBox");
+
+      btn.disabled = true;
+      btn.textContent = t.submitting;
+      statusBox.className = "status";
+      statusBox.style.display = "none";
+
+      try {
+        const isJapan = guestTypeSelect.value === "japan";
+        let photoData = {};
+        if (!isJapan && passportPhotoInput.files && passportPhotoInput.files[0]) {
+          photoData = await compressImageToBase64(passportPhotoInput.files[0]);
+        }
+
+        const payload = {
+          property: form.property.value.trim(),
+          guestType: form.guestType.value,
+          guestName: form.guestName.value.trim(),
+          dob: form.dob.value,
+          age: form.age.value,
+          address: form.address.value.trim(),
+          occupation: form.occupation.value.trim(),
+          guestEmail: form.guestEmail.value.trim(),
+          checkIn: form.checkIn.value,
+          checkOut: form.checkOut.value,
+          prevStay: form.prevStay.value.trim(),
+          nextStay: form.nextStay.value.trim(),
+          nationality: form.nationality.value.trim(),
+          passportNumber: isJapan ? "" : form.passportNumber.value.trim(),
+          ...photoData
+        };
+
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = { ok: res.ok }; }
+
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || "Server error");
+        }
+
+        statusBox.textContent = t.success;
+        statusBox.className = "status ok";
+        form.reset();
+        document.getElementById("property").value = "Tabata";
+        syncGuestTypeFields();
+      } catch (err) {
+        statusBox.textContent = t.fail + err.message;
+        statusBox.className = "status err";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = translations[currentLang].submit;
+      }
+    });
+
+    syncGuestTypeFields();
+  </script>
+</body>
+</html>
