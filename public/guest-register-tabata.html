@@ -5,24 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>i-Tabata Guest Registration</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", sans-serif; }
-    body { margin: 0; background: #f4f6f8; color: #1f2937; padding: 20px; }
-    .card { max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
-    .lang-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
-    .lang-btn {
-      width: auto; margin: 0; padding: 6px 12px; font-size: 13px; font-weight: 600;
-      border: 1px solid #d1d5db; background: #fff; color: #374151; border-radius: 6px; cursor: pointer;
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", sans-serif;
     }
-    .lang-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    .sub { margin: 0 0 20px; color: #4b5563; font-size: 14px; line-height: 1.5; }
-
-    .guest-block {
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 18px;
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #1f2937;
+      padding: 20px;
+    }
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
       margin-bottom: 16px;
-      background: #fafafa;
+    }
+    .lang-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .sub {
+      margin: 0 0 20px;
+      color: #4b5563;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .guest-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #fafbfc;
     }
     .guest-header {
       display: flex;
@@ -32,20 +71,57 @@
       padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
     }
-    .guest-title { margin: 0; font-size: 16px; font-weight: 700; color: #111827; }
-    .remove-btn {
-      width: auto; margin: 0; padding: 5px 10px; font-size: 12px; font-weight: 600;
-      border: 1px solid #fecaca; background: #fef2f2; color: #991b1b; border-radius: 6px; cursor: pointer;
+    .guest-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
     }
-    .remove-btn:hover { background: #fee2e2; }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #111827; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #fff; }
-    input:focus, select:focus { outline: none; border-color: #2563eb; }
-    .hidden { display: none !important; }
-
+    .remove-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .remove-btn:hover {
+      background: #fee2e2;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .hidden {
+      display: none !important;
+    }
     .btn-add {
       width: 100%;
       margin-top: 4px;
@@ -58,8 +134,13 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-add:hover { background: #dbeafe; }
-
+    .btn-add:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+    .btn-add:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     button[type="submit"], .btn-new {
       width: 100%;
       margin-top: 14px;
@@ -72,31 +153,54 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button[type="submit"]:hover, .btn-new:hover { background: #1d4ed8; }
-    button[type="submit"]:disabled { background: #93c5fd; cursor: not-allowed; }
+    button[type="submit"]:hover:not(:disabled), .btn-new:hover {
+      background: #1d4ed8;
+    }
+    button[type="submit"]:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+      line-height: 1.5;
+    }
+    .err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
 
-    .status { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 14px; display: none; line-height: 1.5; }
-    .err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-
-    /* Thank-you screen + animated checkmark */
-    .thank-you { text-align: center; padding: 24px 10px 10px; }
+    /* Thank-you screen */
+    .thank-you {
+      text-align: center;
+      padding: 28px 16px 12px;
+    }
     .checkmark-wrap {
       width: 84px;
       height: 84px;
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
+    }
+    .checkmark-svg {
+      width: 84px;
+      height: 84px;
+      display: block;
       animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
-    .checkmark-svg { width: 84px; height: 84px; display: block; }
     .checkmark-circle {
-      stroke: #16a34a;
+      stroke: #10b981;
       stroke-width: 3;
-      fill: #dcfce7;
+      fill: #ecfdf5;
       stroke-dasharray: 166;
       stroke-dashoffset: 166;
       animation: strokeDraw 0.6s ease-out forwards;
     }
-    .checkmark-check {
-      stroke: #16a34a;
+    .checkmark-path {
+      stroke: #10b981;
       stroke-width: 4;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -105,27 +209,61 @@
       stroke-dashoffset: 48;
       animation: strokeDraw 0.35s 0.4s ease-out forwards;
     }
-    @keyframes strokeDraw { to { stroke-dashoffset: 0; } }
     @keyframes popIn {
-      0% { transform: scale(0.6); opacity: 0; }
+      0% { transform: scale(0.7); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .ty-primary { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #111827; line-height: 1.4; }
-    .ty-secondary { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: #374151; line-height: 1.4; }
-    .ty-desc { margin: 0 0 6px; font-size: 14px; color: #4b5563; line-height: 1.6; }
-    .ty-count {
+    @keyframes strokeDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    .ty-primary {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.4;
+    }
+    .ty-secondary {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.5;
+    }
+    .ty-desc-primary {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+    .ty-desc-secondary {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+    .ty-badge {
       display: inline-block;
-      margin: 8px 0 18px;
-      padding: 6px 12px;
+      margin-bottom: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
       background: #ecfdf5;
       color: #065f46;
       border: 1px solid #a7f3d0;
-      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
     }
-
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px;
+      }
+      .guest-card {
+        padding: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -136,7 +274,6 @@
       <button type="button" class="lang-btn" data-lang="ja">日本語</button>
     </div>
 
-    <!-- FORM SECTION -->
     <div id="formSection">
       <h1 id="t-title">i-Tabata Guest Registration</h1>
       <p class="sub" id="t-sub">Please confirm your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.</p>
@@ -150,19 +287,18 @@
       </form>
     </div>
 
-    <!-- THANK-YOU SECTION -->
     <div id="thankYouSection" class="thank-you hidden">
       <div class="checkmark-wrap">
-        <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
-          <circle class="checkmark-circle" cx="26" cy="26" r="24" />
-          <path class="checkmark-check" d="M14 27l8 8 16-16" />
+        <svg class="checkmark-svg" viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="checkmark-circle" cx="28" cy="28" r="25" />
+          <path class="checkmark-path" d="M16 29l8 8 16-17" />
         </svg>
       </div>
-      <div id="tyCount" class="ty-count"></div>
+      <div id="tyBadge" class="ty-badge"></div>
       <h2 id="tyPrimary" class="ty-primary"></h2>
       <p id="tySecondary" class="ty-secondary"></p>
-      <p id="tyDescPrimary" class="ty-desc"></p>
-      <p id="tyDescSecondary" class="ty-desc"></p>
+      <p id="tyDescPrimary" class="ty-desc-primary"></p>
+      <p id="tyDescSecondary" class="ty-desc-secondary"></p>
       <button type="button" id="newSubmitBtn" class="btn-new">Submit New Registration</button>
     </div>
   </div>
@@ -171,13 +307,12 @@
     const APPS_SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbx2O_58m-Mxv_PDJoNtCzaEbPRh88b3YdJc2Hbf_xuVmbCHTtU63jVU5ciMmyDUQwGe/exec";
 
-    // Must match PROPERTY_SHEETS keys in Apps Script Code.gs exactly
     const PROPERTIES = [
       "Villa CANGGU Osaka/Baika Modern Bali Style",
-      "Takami (Villa CANGGU Osaka/Baika Modern Bali Style)",
-      "Grandouce Uehonmachi",
-      "Branchera Ebisucho 303／ブランチェラ恵美須町303",
-      "Branchera Ebisucho 403／ブランチェラ恵美須町403"
+      "Villa CANGGU Osaka/Takami Modern Bali Style",
+      "ブランシエラ那覇開南／BRANCHERA NAHA KAINAN PREMIST 1502",
+      "寝屋川5階／Neyagawa 5th floor",
+      "寝屋川1階／Neyagawa 1st floor"
     ];
 
     const translations = {
@@ -194,351 +329,395 @@
         typeForeign: "No — Overseas / Foreign Guest (Passport required)",
         typeJapan: "Yes — Japan Guest / Resident (No passport needed)",
         guestName: "Guest Name *",
+        guestNamePlaceholder: "ZHANG SAN / 山田 太郎",
         dob: "Date of Birth *",
         age: "Age *",
         address: "Current Address *",
+        addressPlaceholder: "City, Province / Street Address",
         occupation: "Occupation *",
+        occupationPlaceholder: "Company employee / Student / etc.",
         guestEmail: "Guest Email *",
+        guestEmailPlaceholder: "guest@example.com",
         checkIn: "Check-in Date *",
         checkOut: "Check-out Date *",
         prevStay: "Previous Stay",
+        prevStayPlaceholder: "Previous city or hotel",
         nextStay: "Next Stay",
+        nextStayPlaceholder: "Next city or hotel",
         nationality: "Nationality *",
         nationalityPlaceholder: "e.g. Japan, China, USA",
         passportNum: "Passport Number *",
+        passportNumPlaceholder: "E12345678",
         passportPhoto: "Passport Photo *",
         submit: "Submit Registration",
         submitting: "Submitting, please wait...",
+        passportRequired: "Please upload a passport photo for Guest",
         fail: "Submission failed: ",
-        // Thank-you screen (English + Japanese)
-        tyCount: (n) => `${n} guest(s) submitted / ${n}名送信完了`,
+        tyBadge: (n) => `${n} ${n === 1 ? "guest" : "guests"} registered`,
         tyPrimary: "Thank you for submitting your guest information!",
-        tySecondary: "ご登録ありがとうございます！",
-        tyDescPrimary: "Your registration has been received successfully.",
-        tyDescSecondary: "宿泊者名簿の送信が完了しました。",
+        tySecondary: "ご宿泊者情報のご登録ありがとうございます！",
+        tyDescPrimary: "Your registration has been received. We look forward to welcoming you.",
+        tyDescSecondary: "ご登録内容を受け付けました。お会いできるのを楽しみにしております。",
         newSubmit: "Submit New Registration"
       },
       zh: {
-        pageTitle: "i-Tabata 住宿登记表",
-        title: "i-Tabata 住宿登记表",
-        sub: "请确认房源及是否居住在日本，填写住宿信息；海外住客需上传护照照片，日本住客无需上传。",
-        guestLabel: "住客",
+        pageTitle: "i-Tabata 住宿登记",
+        title: "i-Tabata 住宿登记",
+        sub: "请确认您入住的房源以及是否居住在日本，填写住宿信息，并根据要求上传护照照片。",
+        guestLabel: "住宿人",
         removeGuest: "删除",
-        addGuest: "+ 添加其他住客",
-        property: "入住房间 / 房源 *",
-        propPlaceholder: "-- 请选择房间 --",
-        guestType: "您是否居住在日本 / 是日本居民？ *",
-        typeForeign: "否 — 海外/外国住客（需护照）",
-        typeJapan: "是 — 日本住客/居民（无需护照）",
-        guestName: "入住人姓名 *",
+        addGuest: "+ 添加新住宿人",
+        property: "房源 / 房间 *",
+        propPlaceholder: "-- 请选择房源 --",
+        guestType: "您是否居住在日本 / 日本居民？*",
+        typeForeign: "否 — 海外 / 外国旅客（需上传护照）",
+        typeJapan: "是 — 日本旅客 / 居民（无需护照）",
+        guestName: "住宿人姓名 *",
+        guestNamePlaceholder: "ZHANG SAN / 山田 太郎",
         dob: "出生日期 *",
         age: "年龄 *",
-        address: "现住址 *",
+        address: "现居住地址 *",
+        addressPlaceholder: "省/市/街道地址",
         occupation: "职业 *",
-        guestEmail: "入住人邮箱 *",
+        occupationPlaceholder: "公司职员 / 学生 等",
+        guestEmail: "电子邮箱 *",
+        guestEmailPlaceholder: "guest@example.com",
         checkIn: "入住日期 *",
         checkOut: "退房日期 *",
-        prevStay: "前泊地",
-        nextStay: "下一目的地",
+        prevStay: "上一站住宿地",
+        prevStayPlaceholder: "上一个城市或酒店",
+        nextStay: "下一站住宿地",
+        nextStayPlaceholder: "下一个城市或酒店",
         nationality: "国籍 *",
-        nationalityPlaceholder: "例如：日本、中国、美国",
+        nationalityPlaceholder: "例如：China、Japan、USA",
         passportNum: "护照号码 *",
+        passportNumPlaceholder: "E12345678",
         passportPhoto: "护照照片 *",
         submit: "提交登记",
         submitting: "正在提交，请稍候...",
+        passportRequired: "请上传护照照片：住宿人",
         fail: "提交失败：",
-        // Thank-you screen (Chinese + English)
-        tyCount: (n) => `已提交 ${n} 位住客 / ${n} guest(s) submitted`,
-        tyPrimary: "感谢您提交入住信息！",
+        tyBadge: (n) => `已登记 ${n} 位住宿人 / ${n} ${n === 1 ? "guest" : "guests"} registered`,
+        tyPrimary: "感谢您提交住宿登记信息！",
         tySecondary: "Thank you for submitting your guest information!",
-        tyDescPrimary: "您的住宿登记已成功接收。",
-        tyDescSecondary: "Your registration has been received successfully.",
+        tyDescPrimary: "我们已收到您的登记信息，期待您的到来。",
+        tyDescSecondary: "Your registration has been received. We look forward to welcoming you.",
         newSubmit: "提交新的登记"
       },
       ja: {
-        pageTitle: "i-Tabata 宿泊者名簿",
-        title: "i-Tabata 宿泊者名簿",
-        sub: "物件と日本在住の有無をご確認のうえ、必要事項をご入力ください。日本在住・日本人ゲストはパスポート不要です。",
+        pageTitle: "i-Tabata 宿泊者登録",
+        title: "i-Tabata 宿泊者登録",
+        sub: "宿泊施設と日本国内在住かどうかをご確認のうえ、宿泊者情報をご入力いただき、必要に応じてパスポート写真をアップロードしてください。",
         guestLabel: "宿泊者",
         removeGuest: "削除",
-        addGuest: "+ 同伴者（新しいゲスト）を追加",
-        property: "宿泊施設 / 部屋 *",
-        propPlaceholder: "-- 部屋を選択してください --",
-        guestType: "日本在住／日本居住者ですか？ *",
-        typeForeign: "いいえ — 海外ゲスト（パスポート必要）",
-        typeJapan: "はい — 日本ゲスト・在住者（パスポート不要）",
-        guestName: "宿泊者氏名 *",
+        addGuest: "+ 宿泊者を追加",
+        property: "宿泊施設 / お部屋 *",
+        propPlaceholder: "-- 施設を選択 --",
+        guestType: "日本にお住まい／日本在住ですか？*",
+        typeForeign: "いいえ — 海外／外国籍ゲスト（パスポート必須）",
+        typeJapan: "はい — 日本在住ゲスト（パスポート不要）",
+        guestName: "氏名 *",
+        guestNamePlaceholder: "山田 太郎 / ZHANG SAN",
         dob: "生年月日 *",
         age: "年齢 *",
-        address: "宿泊者住所 *",
-        occupation: "宿泊者職業 *",
-        guestEmail: "宿泊者メールアドレス *",
+        address: "現住所 *",
+        addressPlaceholder: "都道府県・市区町村・番地",
+        occupation: "職業 *",
+        occupationPlaceholder: "会社員 / 学生 など",
+        guestEmail: "メールアドレス *",
+        guestEmailPlaceholder: "guest@example.com",
         checkIn: "チェックイン日 *",
         checkOut: "チェックアウト日 *",
         prevStay: "前泊地",
-        nextStay: "行先地",
+        prevStayPlaceholder: "前の都市またはホテル",
+        nextStay: "行先",
+        nextStayPlaceholder: "次の都市またはホテル",
         nationality: "国籍 *",
-        nationalityPlaceholder: "例：日本、中国、アメリカ",
-        passportNum: "旅券番号 *",
+        nationalityPlaceholder: "例：Japan, China, USA",
+        passportNum: "パスポート番号 *",
+        passportNumPlaceholder: "E12345678",
         passportPhoto: "パスポート写真 *",
-        submit: "送信する",
-        submitting: "送信中です。しばらくお待ちください...",
+        submit: "登録を送信",
+        submitting: "送信中、しばらくお待ちください...",
+        passportRequired: "パスポート写真をアップロードしてください：宿泊者",
         fail: "送信に失敗しました：",
-        // Thank-you screen (Japanese + English)
-        tyCount: (n) => `${n}名送信完了 / ${n} guest(s) submitted`,
-        tyPrimary: "ご登録ありがとうございます！",
+        tyBadge: (n) => `${n}名様のご登録完了 / ${n} ${n === 1 ? "guest" : "guests"} registered`,
+        tyPrimary: "ご宿泊者情報のご登録ありがとうございます！",
         tySecondary: "Thank you for submitting your guest information!",
-        tyDescPrimary: "宿泊者名簿の送信が完了しました。",
-        tyDescSecondary: "Your registration has been received successfully.",
-        newSubmit: "新しい登録を送信する"
+        tyDescPrimary: "ご登録内容を受け付けました。お会いできるのを楽しみにしております。",
+        tyDescSecondary: "Your registration has been received. We look forward to welcoming you.",
+        newSubmit: "新しい登録を行う"
       }
     };
 
     let currentLang = "en";
     let guestUid = 0;
-    let lastSubmittedCount = 0;
+    let lastSubmittedCount = 1;
 
     const formSection = document.getElementById("formSection");
     const thankYouSection = document.getElementById("thankYouSection");
+    const regForm = document.getElementById("regForm");
     const guestsContainer = document.getElementById("guestsContainer");
+    const addGuestBtn = document.getElementById("addGuestBtn");
+    const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
+    const newSubmitBtn = document.getElementById("newSubmitBtn");
 
-    function createPropertyOptionsHtml(placeholderText) {
-      const opts = PROPERTIES.map(
-        (p) => `<option value="${p.replace(/"/g, "&quot;")}">${p}</option>`
-      ).join("");
-      return `<option value="" data-t="propPlaceholder">${placeholderText}</option>${opts}`;
+    function buildPropertyOptions(selectedValue = "") {
+      const t = translations[currentLang];
+      const placeholder = `<option value="">${t.propPlaceholder}</option>`;
+      const items = PROPERTIES.map((name) => {
+        const escaped = name.replace(/"/g, "&quot;");
+        const sel = name === selectedValue ? " selected" : "";
+        return `<option value="${escaped}"${sel}>${name}</option>`;
+      }).join("");
+      return placeholder + items;
     }
 
-    function addGuestCard() {
+    function updatePassportVisibility(card) {
+      const guestType = card.querySelector('[name="guestType"]').value;
+      const isJapan = guestType === "japan";
+      const numWrap = card.querySelector(".passport-num-wrap");
+      const photoWrap = card.querySelector(".passport-photo-wrap");
+      const numInput = card.querySelector('[name="passportNumber"]');
+      const photoInput = card.querySelector('[name="passportPhoto"]');
+
+      numWrap.classList.toggle("hidden", isJapan);
+      photoWrap.classList.toggle("hidden", isJapan);
+      numInput.required = !isJapan;
+      photoInput.required = !isJapan;
+
+      if (isJapan) {
+        numInput.value = "";
+        photoInput.value = "";
+      }
+    }
+
+    function calculateAge(dobValue) {
+      if (!dobValue) return "";
+      const parts = dobValue.split("-");
+      if (parts.length !== 3) return "";
+      const birth = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age >= 0 && age <= 120 ? String(age) : "";
+    }
+
+    function createGuestCard() {
+      guestUid += 1;
+      const id = guestUid;
       const t = translations[currentLang];
-      const uid = ++guestUid;
       const card = document.createElement("div");
-      card.className = "guest-block";
-      card.dataset.uid = uid;
+      card.className = "guest-card";
+      card.dataset.uid = String(id);
 
       card.innerHTML = `
         <div class="guest-header">
           <h2 class="guest-title"></h2>
-          <button type="button" class="remove-btn" data-t="removeGuest">${t.removeGuest}</button>
+          <button type="button" class="remove-btn">${t.removeGuest}</button>
         </div>
 
         <div class="grid">
           <div>
-            <label for="property-${uid}" data-t="property">${t.property}</label>
-            <select id="property-${uid}" name="property" required>
-              ${createPropertyOptionsHtml(t.propPlaceholder)}
+            <label for="property_${id}" data-i18n="property">${t.property}</label>
+            <select id="property_${id}" name="property" required>
+              ${buildPropertyOptions()}
             </select>
           </div>
 
           <div>
-            <label for="guestType-${uid}" data-t="guestType">${t.guestType}</label>
-            <select id="guestType-${uid}" name="guestType" required>
-              <option value="foreign" data-t="typeForeign">${t.typeForeign}</option>
-              <option value="japan" data-t="typeJapan">${t.typeJapan}</option>
+            <label for="guestType_${id}" data-i18n="guestType">${t.guestType}</label>
+            <select id="guestType_${id}" name="guestType" required>
+              <option value="foreign" data-i18n="typeForeign">${t.typeForeign}</option>
+              <option value="japan" data-i18n="typeJapan">${t.typeJapan}</option>
             </select>
           </div>
 
           <div class="full">
-            <label for="guestName-${uid}" data-t="guestName">${t.guestName}</label>
-            <input type="text" id="guestName-${uid}" name="guestName" placeholder="ZHANG SAN / 山田 太郎" required />
+            <label for="guestName_${id}" data-i18n="guestName">${t.guestName}</label>
+            <input type="text" id="guestName_${id}" name="guestName" placeholder="${t.guestNamePlaceholder}" required />
           </div>
 
           <div>
-            <label for="dob-${uid}" data-t="dob">${t.dob}</label>
-            <input type="date" id="dob-${uid}" name="dob" required />
+            <label for="dob_${id}" data-i18n="dob">${t.dob}</label>
+            <input type="date" id="dob_${id}" name="dob" required />
           </div>
 
           <div>
-            <label for="age-${uid}" data-t="age">${t.age}</label>
-            <input type="number" id="age-${uid}" name="age" min="0" max="120" required />
+            <label for="age_${id}" data-i18n="age">${t.age}</label>
+            <input type="number" id="age_${id}" name="age" min="0" max="120" required />
           </div>
 
           <div class="full">
-            <label for="address-${uid}" data-t="address">${t.address}</label>
-            <input type="text" id="address-${uid}" name="address" placeholder="City, Province / Street Address" required />
+            <label for="address_${id}" data-i18n="address">${t.address}</label>
+            <input type="text" id="address_${id}" name="address" placeholder="${t.addressPlaceholder}" required />
           </div>
 
           <div>
-            <label for="occupation-${uid}" data-t="occupation">${t.occupation}</label>
-            <input type="text" id="occupation-${uid}" name="occupation" placeholder="Company employee / Student / etc." required />
+            <label for="occupation_${id}" data-i18n="occupation">${t.occupation}</label>
+            <input type="text" id="occupation_${id}" name="occupation" placeholder="${t.occupationPlaceholder}" required />
           </div>
 
           <div>
-            <label for="guestEmail-${uid}" data-t="guestEmail">${t.guestEmail}</label>
-            <input type="email" id="guestEmail-${uid}" name="guestEmail" placeholder="guest@example.com" required />
+            <label for="guestEmail_${id}" data-i18n="guestEmail">${t.guestEmail}</label>
+            <input type="email" id="guestEmail_${id}" name="guestEmail" placeholder="${t.guestEmailPlaceholder}" required />
           </div>
 
           <div>
-            <label for="checkIn-${uid}" data-t="checkIn">${t.checkIn}</label>
-            <input type="date" id="checkIn-${uid}" name="checkIn" required />
+            <label for="checkIn_${id}" data-i18n="checkIn">${t.checkIn}</label>
+            <input type="date" id="checkIn_${id}" name="checkIn" required />
           </div>
 
           <div>
-            <label for="checkOut-${uid}" data-t="checkOut">${t.checkOut}</label>
-            <input type="date" id="checkOut-${uid}" name="checkOut" required />
+            <label for="checkOut_${id}" data-i18n="checkOut">${t.checkOut}</label>
+            <input type="date" id="checkOut_${id}" name="checkOut" required />
           </div>
 
           <div>
-            <label for="prevStay-${uid}" data-t="prevStay">${t.prevStay}</label>
-            <input type="text" id="prevStay-${uid}" name="prevStay" placeholder="Previous city or hotel" />
+            <label for="prevStay_${id}" data-i18n="prevStay">${t.prevStay}</label>
+            <input type="text" id="prevStay_${id}" name="prevStay" placeholder="${t.prevStayPlaceholder}" />
           </div>
 
           <div>
-            <label for="nextStay-${uid}" data-t="nextStay">${t.nextStay}</label>
-            <input type="text" id="nextStay-${uid}" name="nextStay" placeholder="Next city or hotel" />
+            <label for="nextStay_${id}" data-i18n="nextStay">${t.nextStay}</label>
+            <input type="text" id="nextStay_${id}" name="nextStay" placeholder="${t.nextStayPlaceholder}" />
           </div>
 
           <div class="full">
-            <label for="nationality-${uid}" data-t="nationality">${t.nationality}</label>
-            <input type="text" id="nationality-${uid}" name="nationality" placeholder="${t.nationalityPlaceholder}" autocomplete="off" required />
+            <label for="nationality_${id}" data-i18n="nationality">${t.nationality}</label>
+            <input type="text" id="nationality_${id}" name="nationality" placeholder="${t.nationalityPlaceholder}" autocomplete="off" required />
           </div>
 
           <div class="full passport-num-wrap">
-            <label for="passportNumber-${uid}" data-t="passportNum">${t.passportNum}</label>
-            <input type="text" id="passportNumber-${uid}" name="passportNumber" placeholder="E12345678" required />
+            <label for="passportNumber_${id}" data-i18n="passportNum">${t.passportNum}</label>
+            <input type="text" id="passportNumber_${id}" name="passportNumber" placeholder="${t.passportNumPlaceholder}" required />
           </div>
 
           <div class="full passport-photo-wrap">
-            <label for="passportPhoto-${uid}" data-t="passportPhoto">${t.passportPhoto}</label>
-            <input type="file" id="passportPhoto-${uid}" name="passportPhoto" accept="image/*" required />
+            <label for="passportPhoto_${id}" data-i18n="passportPhoto">${t.passportPhoto}</label>
+            <input type="file" id="passportPhoto_${id}" name="passportPhoto" accept="image/*" required />
           </div>
         </div>
       `;
 
-      // Independent Japan/Foreign toggle
-      const guestTypeSelect = card.querySelector('[name="guestType"]');
-      const syncCardGuestType = () => {
-        const isJapan = guestTypeSelect.value === "japan";
-        const numWrap = card.querySelector(".passport-num-wrap");
-        const photoWrap = card.querySelector(".passport-photo-wrap");
-        const numInput = card.querySelector('[name="passportNumber"]');
-        const photoInput = card.querySelector('[name="passportPhoto"]');
-
-        numWrap.classList.toggle("hidden", isJapan);
-        photoWrap.classList.toggle("hidden", isJapan);
-        numInput.required = !isJapan;
-        photoInput.required = !isJapan;
-
-        if (isJapan) {
-          numInput.value = "";
-          photoInput.value = "";
-        }
-      };
-      guestTypeSelect.addEventListener("change", syncCardGuestType);
-
-      // Independent DOB -> Age auto-calculation
-      const dobInput = card.querySelector('[name="dob"]');
-      const ageInput = card.querySelector('[name="age"]');
-      dobInput.addEventListener("change", () => {
-        if (!dobInput.value) return;
-        const birth = new Date(dobInput.value + "T00:00:00");
-        const today = new Date();
-        let age = today.getFullYear() - birth.getFullYear();
-        const m = today.getMonth() - birth.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-        if (age >= 0 && age <= 120) ageInput.value = age;
+      card.querySelector('[name="guestType"]').addEventListener("change", () => {
+        updatePassportVisibility(card);
       });
 
-      // Remove guest card
+      card.querySelector('[name="dob"]').addEventListener("change", (e) => {
+        const computed = calculateAge(e.target.value);
+        if (computed !== "") {
+          card.querySelector('[name="age"]').value = computed;
+        }
+      });
+
       card.querySelector(".remove-btn").addEventListener("click", () => {
         card.remove();
-        renumberGuestCards();
+        refreshGuestCardNumbers();
       });
 
-      guestsContainer.appendChild(card);
-      syncCardGuestType();
-      renumberGuestCards();
+      updatePassportVisibility(card);
       return card;
     }
 
-    function renumberGuestCards() {
+    function refreshGuestCardNumbers() {
+      const cards = guestsContainer.querySelectorAll(".guest-card");
       const t = translations[currentLang];
-      const cards = guestsContainer.querySelectorAll(".guest-block");
-      cards.forEach((card, idx) => {
-        card.querySelector(".guest-title").textContent = `${t.guestLabel} ${idx + 1}`;
-        card.querySelector(".remove-btn").classList.toggle("hidden", cards.length === 1);
+      cards.forEach((card, index) => {
+        card.querySelector(".guest-title").textContent = `${t.guestLabel} ${index + 1}`;
+        const removeBtn = card.querySelector(".remove-btn");
+        removeBtn.textContent = t.removeGuest;
+        removeBtn.classList.toggle("hidden", cards.length <= 1);
       });
     }
 
-    function applyThankYouLanguage(lang) {
-      const t = translations[lang];
-      document.getElementById("tyCount").textContent = t.tyCount(lastSubmittedCount);
+    function addGuestCard() {
+      const card = createGuestCard();
+      guestsContainer.appendChild(card);
+      refreshGuestCardNumbers();
+    }
+
+    function updateThankYouContent() {
+      const t = translations[currentLang];
+      document.getElementById("tyBadge").textContent = t.tyBadge(lastSubmittedCount);
       document.getElementById("tyPrimary").textContent = t.tyPrimary;
       document.getElementById("tySecondary").textContent = t.tySecondary;
       document.getElementById("tyDescPrimary").textContent = t.tyDescPrimary;
       document.getElementById("tyDescSecondary").textContent = t.tyDescSecondary;
-      document.getElementById("newSubmitBtn").textContent = t.newSubmit;
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      const t = translations[lang];
-      document.title = t.pageTitle;
-      document.getElementById("t-title").textContent = t.title;
-      document.getElementById("t-sub").textContent = t.sub;
-      document.getElementById("addGuestBtn").textContent = t.addGuest;
-      document.getElementById("submitBtn").textContent = t.submit;
-
-      guestsContainer.querySelectorAll("[data-t]").forEach((el) => {
-        const key = el.getAttribute("data-t");
-        if (t[key]) el.textContent = t[key];
-      });
-      guestsContainer.querySelectorAll('[name="nationality"]').forEach((el) => {
-        el.placeholder = t.nationalityPlaceholder;
-      });
-      renumberGuestCards();
-      applyThankYouLanguage(lang);
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
+      newSubmitBtn.textContent = t.newSubmit;
     }
 
     function showThankYou(count) {
       lastSubmittedCount = count;
-      applyThankYouLanguage(currentLang);
+      updateThankYouContent();
       formSection.classList.add("hidden");
       thankYouSection.classList.remove("hidden");
+
+      // Replay SVG animation cleanly
+      const svg = thankYouSection.querySelector(".checkmark-svg");
+      const clone = svg.cloneNode(true);
+      svg.parentNode.replaceChild(clone, svg);
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function resetToNewForm() {
-      guestsContainer.innerHTML = "";
-      statusBox.className = "status";
-      statusBox.style.display = "none";
-      addGuestCard();
-      thankYouSection.classList.add("hidden");
-      formSection.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-sub").textContent = t.sub;
+      addGuestBtn.textContent = t.addGuest;
+      submitBtn.textContent = submitBtn.disabled ? t.submitting : t.submit;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      guestsContainer.querySelectorAll(".guest-card").forEach((card) => {
+        card.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (t[key]) el.textContent = t[key];
+        });
+
+        const propSelect = card.querySelector('[name="property"]');
+        const currentVal = propSelect.value;
+        propSelect.innerHTML = buildPropertyOptions(currentVal);
+
+        card.querySelector('[name="guestName"]').placeholder = t.guestNamePlaceholder;
+        card.querySelector('[name="address"]').placeholder = t.addressPlaceholder;
+        card.querySelector('[name="occupation"]').placeholder = t.occupationPlaceholder;
+        card.querySelector('[name="guestEmail"]').placeholder = t.guestEmailPlaceholder;
+        card.querySelector('[name="prevStay"]').placeholder = t.prevStayPlaceholder;
+        card.querySelector('[name="nextStay"]').placeholder = t.nextStayPlaceholder;
+        card.querySelector('[name="nationality"]').placeholder = t.nationalityPlaceholder;
+        card.querySelector('[name="passportNumber"]').placeholder = t.passportNumPlaceholder;
+      });
+
+      refreshGuestCardNumbers();
+      if (!thankYouSection.classList.contains("hidden")) {
+        updateThankYouContent();
+      }
     }
 
-    function compressImageToBase64(file, maxWidth = 1600, quality = 0.82) {
+    function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Failed to read image"));
         reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Invalid image file"));
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({
-              base64: dataUrl.split(",")[1],
-              fileName: (file.name || "passport.jpg").replace(/\.[^.]+$/, "") + ".jpg",
-              mimeType: "image/jpeg"
-            });
-          };
-          img.src = reader.result;
+          const result = String(reader.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : result;
+          resolve({
+            base64,
+            fileName: file.name || "passport.jpg",
+            mimeType: file.type || "image/jpeg"
+          });
         };
+        reader.onerror = () => reject(new Error("Could not read image file."));
         reader.readAsDataURL(file);
       });
     }
@@ -547,42 +726,57 @@
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    document.getElementById("addGuestBtn").addEventListener("click", () => {
-      const newCard = addGuestCard();
-      newCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    addGuestBtn.addEventListener("click", () => {
+      addGuestCard();
+      const lastCard = guestsContainer.lastElementChild;
+      if (lastCard) {
+        lastCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
 
-    document.getElementById("newSubmitBtn").addEventListener("click", resetToNewForm);
+    newSubmitBtn.addEventListener("click", () => {
+      guestsContainer.innerHTML = "";
+      statusBox.textContent = "";
+      statusBox.className = "status";
+      addGuestCard();
+      thankYouSection.classList.add("hidden");
+      formSection.classList.remove("hidden");
+      applyLanguage(currentLang);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-    document.getElementById("regForm").addEventListener("submit", async (e) => {
+    regForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const t = translations[currentLang];
-      const submitBtn = document.getElementById("submitBtn");
-      const addBtn = document.getElementById("addGuestBtn");
+      statusBox.textContent = "";
+      statusBox.className = "status";
+
+      const cards = Array.from(guestsContainer.querySelectorAll(".guest-card"));
+      if (cards.length === 0) return;
 
       submitBtn.disabled = true;
-      addBtn.disabled = true;
+      addGuestBtn.disabled = true;
       submitBtn.textContent = t.submitting;
-      statusBox.className = "status";
-      statusBox.style.display = "none";
 
       try {
-        const cards = Array.from(guestsContainer.querySelectorAll(".guest-block"));
         const guests = [];
-
-        for (const card of cards) {
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
           const guestType = card.querySelector('[name="guestType"]').value;
           const isJapan = guestType === "japan";
-          const photoInput = card.querySelector('[name="passportPhoto"]');
+          const fileInput = card.querySelector('[name="passportPhoto"]');
           let passportImage = null;
 
-          if (!isJapan && photoInput.files && photoInput.files[0]) {
-            passportImage = await compressImageToBase64(photoInput.files[0]);
+          if (!isJapan) {
+            if (!fileInput.files || !fileInput.files[0]) {
+              throw new Error(`${t.passportRequired} ${i + 1}`);
+            }
+            passportImage = await fileToBase64(fileInput.files[0]);
           }
 
           guests.push({
-            property: card.querySelector('[name="property"]').value.trim(),
-            guestType: guestType,
+            property: card.querySelector('[name="property"]').value,
+            guestType,
             guestName: card.querySelector('[name="guestName"]').value.trim(),
             dob: card.querySelector('[name="dob"]').value,
             age: card.querySelector('[name="age"]').value,
@@ -595,7 +789,7 @@
             nextStay: card.querySelector('[name="nextStay"]').value.trim(),
             nationality: card.querySelector('[name="nationality"]').value.trim(),
             passportNumber: isJapan ? "" : card.querySelector('[name="passportNumber"]').value.trim(),
-            passportImage: passportImage
+            passportImage
           });
         }
 
@@ -608,7 +802,11 @@
 
         const text = await res.text();
         let data;
-        try { data = JSON.parse(text); } catch { data = { ok: res.ok }; }
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = { ok: res.ok };
+        }
 
         if (!res.ok || data.ok === false) {
           throw new Error(data.error || "Server error");
@@ -616,11 +814,11 @@
 
         showThankYou(guests.length);
       } catch (err) {
-        statusBox.textContent = t.fail + err.message;
+        statusBox.textContent = t.fail + (err.message || err);
         statusBox.className = "status err";
       } finally {
         submitBtn.disabled = false;
-        addBtn.disabled = false;
+        addGuestBtn.disabled = false;
         submitBtn.textContent = translations[currentLang].submit;
       }
     });
