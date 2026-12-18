@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guest Registration | Tabata</title>
+  <title>i-Tabata Guest Registration</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", sans-serif; }
     body { margin: 0; background: #f4f6f8; color: #1f2937; padding: 20px; }
@@ -38,7 +38,7 @@
       <button type="button" class="lang-btn" data-lang="ja">日本語</button>
     </div>
 
-    <h1 id="t-title">Tabata Guest Registration</h1>
+    <h1 id="t-title">i-Tabata Guest Registration</h1>
     <p class="sub" id="t-sub">Please confirm your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.</p>
 
     <form id="regForm" autocomplete="off">
@@ -47,7 +47,7 @@
           <label for="property" id="t-property">Property / Room *</label>
           <select id="property" name="property" required>
             <option value="" id="t-prop-placeholder">-- Select Property --</option>
-            <option value="Tabata" selected>Tabata</option>
+            
             <option value="Villa CANGGU Osaka/Baika Modern Bali Style">Villa CANGGU Osaka/Baika Modern Bali Style</option>
             <option value="Villa CANGGU Osaka/Takami Modern Bali Style">Villa CANGGU Osaka/Takami Modern Bali Style</option>
             <option value="ブランシエラ那覇開南プレミスト／BRANCHERA NAHA KAINAN PREMIST 1502">ブランシエラ那覇開南プレミスト／BRANCHERA NAHA KAINAN PREMIST 1502</option>
@@ -57,7 +57,7 @@
         </div>
 
         <div>
-          <label for="guestType" id="t-guestType">Do you live in Japan? *</label>
+          <label for="guestType" id="t-guestType">Do you live in Japan / a Japan resident? *</label>
           <select id="guestType" name="guestType" required>
             <option value="foreign" id="t-type-foreign">No — Overseas / Foreign Guest (Passport required)</option>
             <option value="japan" id="t-type-japan">Yes — Japan Guest / Resident (No passport needed)</option>
@@ -141,12 +141,12 @@
 
     const translations = {
       en: {
-        pageTitle: "Guest Registration | Tabata",
-        title: "Tabata Guest Registration",
+        pageTitle: "i-Tabata Guest Registration",
+        title: "i-Tabata Guest Registration",
         sub: "Please confirm your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.",
         property: "Property / Room *",
         propPlaceholder: "-- Select Property --",
-        guestType: "Do you live in Japan? *",
+        guestType: "Do you live in Japan / a Japan resident? *",
         typeForeign: "No — Overseas / Foreign Guest (Passport required)",
         typeJapan: "Yes — Japan Guest / Resident (No passport needed)",
         guestName: "Guest Name *",
@@ -169,8 +169,8 @@
         fail: "Submission failed: "
       },
       zh: {
-        pageTitle: "住宿登记表 | Tabata",
-        title: "Tabata 住宿登记表",
+        pageTitle: "i-Tabata 住宿登记表",
+        title: "i-Tabata 住宿登记表",
         sub: "请确认房源及是否居住在日本，填写住宿信息；海外住客需上传护照照片，日本住客无需上传。",
         property: "入住房间 / 房源 *",
         propPlaceholder: "-- 请选择房间 --",
@@ -197,8 +197,8 @@
         fail: "提交失败："
       },
       ja: {
-        pageTitle: "宿泊者名簿 | Tabata",
-        title: "Tabata 宿泊者名簿",
+        pageTitle: "i-Tabata 宿泊者名簿",
+        title: "i-Tabata 宿泊者名簿",
         sub: "物件と日本在住の有無をご確認のうえ、必要事項をご入力ください。日本在住・日本人ゲストはパスポート不要です。",
         property: "宿泊施設 / 部屋 *",
         propPlaceholder: "-- 部屋を選択してください --",
@@ -381,7 +381,7 @@
         statusBox.textContent = t.success;
         statusBox.className = "status ok";
         form.reset();
-        document.getElementById("property").value = "Tabata";
+        
         syncGuestTypeFields();
       } catch (err) {
         statusBox.textContent = t.fail + err.message;
