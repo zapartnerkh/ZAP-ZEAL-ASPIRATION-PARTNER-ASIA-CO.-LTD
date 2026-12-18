@@ -116,17 +116,9 @@
           <input type="text" id="nextStay" name="nextStay" placeholder="Next city or hotel" />
         </div>
 
-        <div>
+        <div class="full">
           <label for="nationality" id="t-nationality">Nationality *</label>
           <input type="text" id="nationality" name="nationality" value="" placeholder="e.g. Japan, China, USA" autocomplete="off" required />
-        </div>
-
-        <div>
-          <label for="domicileJapan" id="t-domicile">Domicile in Japan? *</label>
-          <select id="domicileJapan" name="domicileJapan" required>
-            <option value="いいえ / 否 / No" id="t-no">No</option>
-            <option value="はい / 是 / Yes" id="t-yes">Yes</option>
-          </select>
         </div>
 
         <div class="full" id="passportNumWrap">
@@ -172,9 +164,6 @@
         nextStay: "Next Stay",
         nationality: "Nationality *",
         nationalityPlaceholder: "e.g. Japan, China, USA",
-        domicile: "Domicile in Japan? *",
-        yes: "Yes",
-        no: "No",
         passportNum: "Passport Number *",
         passportPhoto: "Passport Photo *",
         submit: "Submit Registration",
@@ -204,9 +193,6 @@
         nextStay: "下一目的地",
         nationality: "国籍 *",
         nationalityPlaceholder: "例如：日本、中国、美国",
-        domicile: "在日本是否有住所 *",
-        yes: "是",
-        no: "否",
         passportNum: "护照号码 *",
         passportPhoto: "护照照片 *",
         submit: "提交登记",
@@ -236,9 +222,6 @@
         nextStay: "行先地",
         nationality: "国籍 *",
         nationalityPlaceholder: "例：日本、中国、アメリカ",
-        domicile: "日本に住所を有しますか *",
-        yes: "はい",
-        no: "いいえ",
         passportNum: "旅券番号 *",
         passportPhoto: "パスポート写真 *",
         submit: "送信する",
@@ -251,7 +234,6 @@
     let currentLang = "en";
     const guestTypeSelect = document.getElementById("guestType");
     const nationalityInput = document.getElementById("nationality");
-    const domicileSelect = document.getElementById("domicileJapan");
     const passportNumWrap = document.getElementById("passportNumWrap");
     const passportPhotoWrap = document.getElementById("passportPhotoWrap");
     const passportNumInput = document.getElementById("passportNumber");
@@ -267,9 +249,6 @@
       if (isJapan) {
         passportNumInput.value = "";
         passportPhotoInput.value = "";
-        domicileSelect.value = "はい / 是 / Yes";
-      } else {
-        domicileSelect.value = "いいえ / 否 / No";
       }
     }
 
@@ -297,9 +276,6 @@
       document.getElementById("t-nextStay").textContent = t.nextStay;
       document.getElementById("t-nationality").textContent = t.nationality;
       nationalityInput.placeholder = t.nationalityPlaceholder;
-      document.getElementById("t-domicile").textContent = t.domicile;
-      document.getElementById("t-yes").textContent = t.yes;
-      document.getElementById("t-no").textContent = t.no;
       document.getElementById("t-passportNum").textContent = t.passportNum;
       document.getElementById("t-passportPhoto").textContent = t.passportPhoto;
       document.getElementById("submitBtn").textContent = t.submit;
@@ -390,7 +366,6 @@
           prevStay: form.prevStay.value.trim(),
           nextStay: form.nextStay.value.trim(),
           nationality: form.nationality.value.trim(),
-          domicileJapan: form.domicileJapan.value,
           passportNumber: isJapan ? "" : form.passportNumber.value.trim(),
           ...photoData
         };
