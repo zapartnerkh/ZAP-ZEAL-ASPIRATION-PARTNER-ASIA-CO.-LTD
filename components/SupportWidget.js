@@ -15,6 +15,7 @@ const COPY = {
     triggerLabel: "24/7 Support",
     closeLabel: "Close support widget",
     ariaWhatsapp: "Chat with ZAP 24/7 Support on WhatsApp (+855 76 271 9508)",
+    whatsappUrl: "https://wa.me/855762719508",
   },
   ja: {
     title: "24時間サポート",
@@ -27,7 +28,10 @@ const COPY = {
     cta: "チャットで相談",
     triggerLabel: "24時間サポート",
     closeLabel: "サポートウィンドウを閉じる",
-    ariaWhatsapp: "WhatsAppでZAP 24時間サポートに相談 (+855 76 271 9508)",
+    // WhatsApp CTA hidden on Japanese pages: the WhatsApp account uses the Cambodia
+    // number, which must not be exposed on JA pages. Restore with a Japan number.
+    ariaWhatsapp: null,
+    whatsappUrl: null,
   },
   zh: {
     title: "24/7 客服支持",
@@ -41,6 +45,7 @@ const COPY = {
     triggerLabel: "24/7 客服支持",
     closeLabel: "关闭客服窗口",
     ariaWhatsapp: "通过 WhatsApp 联系 ZAP 24/7 客服 (+855 76 271 9508)",
+    whatsappUrl: "https://wa.me/855762719508",
   },
 };
 
@@ -132,18 +137,20 @@ export default function SupportWidget({ locale = "en" }) {
             </ul>
           </div>
 
-          <div className="zap-support-footer">
-            <a
-              href="https://wa.me/855762719508"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.ariaWhatsapp}
-              className="zap-support-cta"
-            >
-              <ChatBubbleIcon className="zap-support-chat-icon" />
-              <span>{t.cta}</span>
-            </a>
-          </div>
+          {t.whatsappUrl ? (
+            <div className="zap-support-footer">
+              <a
+                href={t.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.ariaWhatsapp}
+                className="zap-support-cta"
+              >
+                <ChatBubbleIcon className="zap-support-chat-icon" />
+                <span>{t.cta}</span>
+              </a>
+            </div>
+          ) : null}
         </div>
       )}
 

@@ -85,7 +85,9 @@ export default function Header({ locale }) {
           <a href={`/${locale}`} className="flex items-center gap-2 sm:gap-3 min-w-0 shrink" aria-label="ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. Home">
             <img src={site.logo} alt="ZAP logo" className="h-[38px] sm:h-[42px] w-auto shrink-0" />
             <span className="flex min-w-0 flex-col leading-tight text-neutral-900">
-              <span className="whitespace-nowrap text-[.62rem] sm:text-[.66rem] font-semibold uppercase tracking-[.18em] text-zap-red">Mail Agency</span>
+              {locale === "ja" ? (
+                <span className="whitespace-nowrap text-[.62rem] sm:text-[.66rem] font-semibold uppercase tracking-[.18em] text-zap-red">民泊・ホテル運営代行</span>
+              ) : null}
               <span className="truncate sm:whitespace-nowrap text-[.7rem] sm:text-[.8rem] font-extrabold tracking-tight">ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD.</span>
             </span>
           </a>
@@ -308,9 +310,20 @@ export default function Header({ locale }) {
             </a>
             <div className="flex items-center justify-center gap-2 text-xs text-neutral-600">
               <span>{CALL_LABEL[locale] || CALL_LABEL.en}:</span>
-              <a href={locale === "ja" ? "tel:05017214419" : "tel:+855762719508"} className="font-bold text-neutral-800 hover:text-zap-red">
-                {locale === "ja" ? "050-1721-4419" : "+855 76 271 9508"}
-              </a>
+              {locale === "ja" ? (
+                <a href="tel:05017214419" className="font-bold text-neutral-800 hover:text-zap-red">
+                  050-1721-4419
+                </a>
+              ) : (
+                <>
+                  <a href="tel:+815017214419" className="font-bold text-neutral-800 hover:text-zap-red mr-2">
+                    +81 50-1721-4419
+                  </a>
+                  <a href="tel:+855762719508" className="font-bold text-neutral-800 hover:text-zap-red">
+                    +855 76 271 9508
+                  </a>
+                </>
+              )}
             </div>
           </div>
         </aside>

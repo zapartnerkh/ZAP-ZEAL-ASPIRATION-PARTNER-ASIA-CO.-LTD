@@ -8,7 +8,8 @@
 - 总部所在地：柬埔寨暹粒
 - Supported languages: English (`/en`), Japanese (`/ja`), Chinese (`/zh`)
 - Public email: info@zapartner-kh.com
-- Public phone / WhatsApp: +855 76 271 9508
+- Japan phone: +81 50-1721-4419 (displayed on Japanese pages as 050-1721-4419)
+- Cambodia phone / WhatsApp: +855 76 271 9508 (not displayed on Japanese pages)
 
 ## Main Services
 

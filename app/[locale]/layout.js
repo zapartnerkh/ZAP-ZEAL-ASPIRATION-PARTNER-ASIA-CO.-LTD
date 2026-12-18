@@ -61,6 +61,14 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// Locale-aware public telephone for SEO structured data:
+// JA pages show the Japan number only; EN/ZH pages show both.
+const orgTelephone = {
+  en: ["+81 50-1721-4419", "+855 76 271 9508"],
+  ja: ["+81 50-1721-4419"],
+  zh: ["+81 50-1721-4419", "+855 76 271 9508"],
+};
+
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -71,7 +79,7 @@ const orgJsonLd = {
       url: "https://zapartner.com",
       logo: "https://zapartner.com/img/logo.png",
       email: "info@zapartner-kh.com",
-      telephone: "+855 76 271 9508",
+      telephone: orgTelephone,
       foundingDate: "2017-07-01",
       address: {
         "@type": "PostalAddress",
@@ -106,7 +114,7 @@ export default async function RootLayout({ children, params }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;800;900&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...orgJsonLd, "@graph": orgJsonLd["@graph"].map((node) => node["@id"] === "https://zapartner.com/#organization" ? { ...node, telephone: orgTelephone[locale] || orgTelephone.en } : node) }) }} />
       </head>
       <body>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[99999] focus:rounded-lg focus:bg-zap-red focus:px-4 focus:py-2 focus:text-white">Skip to main content</a>

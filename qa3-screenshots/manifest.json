@@ -1,0 +1,78 @@
+[
+ {
+  "shot": "ja-home-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "ja-contact-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "ja-consulting-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "en-home-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "en-contact-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "en-consulting-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "zh-home-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "zh-consulting-desktop.png",
+  "viewport": "1920x1080",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "ja-home-mobile.png",
+  "viewport": "390x844",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "en-home-mobile.png",
+  "viewport": "390x844",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "zh-home-mobile.png",
+  "viewport": "390x844",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "ja-home-1366.png",
+  "viewport": "1366x768",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "ja-contact-375.png",
+  "viewport": "375x812",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "en-contact-375.png",
+  "viewport": "375x812",
+  "horizontalOverflow": false
+ },
+ {
+  "shot": "ja-mobile-menu-open.png"
+ },
+ {
+  "shot": "en-support-widget-mobile.png"
+ }
+]

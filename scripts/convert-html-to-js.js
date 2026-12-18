@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const locales = ["en", "ja", "zh"];
+const locales = process.argv.includes("--ja-only") ? ["ja"] : ["en", "ja", "zh"];
 const contentRoot = path.join(__dirname, "..", "content", "pages");
 const outRoot = path.join(__dirname, "..", "lib", "content");
 
@@ -18,7 +18,7 @@ for (const locale of locales) {
 
   for (const file of files) {
     const filePath = path.join(contentDir, file);
-    const html = fs.readFileSync(filePath, "utf8");
+    const html = fs.readFileSync(filePath, "utf8").trimEnd() + "\n";
     const jsFileName = file.replace(/\.html$/, ".js");
     const jsFilePath = path.join(outDir, jsFileName);
 
