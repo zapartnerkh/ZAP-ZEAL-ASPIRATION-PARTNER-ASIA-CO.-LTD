@@ -48,8 +48,11 @@
           <label for="property" id="t-property">Property / Room *</label>
           <select id="property" name="property" required>
             <option value="" id="t-prop-placeholder">-- Select Property --</option>
-            <option value="Neyagawa 5F">Neyagawa 5F</option>
-            <option value="Neyagawa 1F">Neyagawa 1F</option>
+            <option value="Villa CANGGU Osaka/Baika Modern Bali Style">Villa CANGGU Osaka/Baika Modern Bali Style</option>
+            <option value="Villa CANGGU Osaka/Takami Modern Bali Style">Villa CANGGU Osaka/Takami Modern Bali Style</option>
+            <option value="ブランシエラ那覇開南プレミスト／BRANCHERA NAHA KAINAN PREMIST 1502">ブランシエラ那覇開南プレミスト／BRANCHERA NAHA KAINAN PREMIST 1502</option>
+            <option value="寝屋川5階／Neyagawa 5th floor">寝屋川5階／Neyagawa 5th floor</option>
+            <option value="寝屋川1階／Neyagawa 1st floor">寝屋川1階／Neyagawa 1st floor</option>
           </select>
         </div>
 
@@ -61,12 +64,7 @@
           </select>
         </div>
 
-        <div>
-          <label for="yourEmail" id="t-yourEmail">Your Email <span class="hint">(Optional)</span></label>
-          <input type="email" id="yourEmail" name="yourEmail" placeholder="name@example.com" />
-        </div>
-
-        <div>
+        <div class="full">
           <label for="guestName" id="t-guestName">Guest Name *</label>
           <input type="text" id="guestName" name="guestName" placeholder="ZHANG SAN / 山田 太郎" required />
         </div>
@@ -151,7 +149,6 @@
         guestType: "Do you live in Japan? *",
         typeForeign: "No — Overseas / Foreign Guest (Passport required)",
         typeJapan: "Yes — Japan Guest / Resident (No passport needed)",
-        yourEmail: 'Your Email <span class="hint">(Optional)</span>',
         guestName: "Guest Name *",
         dob: "Date of Birth *",
         age: "Age *",
@@ -180,7 +177,6 @@
         guestType: "您是否居住在日本？ *",
         typeForeign: "否 — 海外/外国住客（需护照）",
         typeJapan: "是 — 日本住客/居民（无需护照）",
-        yourEmail: '您的邮箱 <span class="hint">(选填)</span>',
         guestName: "入住人姓名 *",
         dob: "出生日期 *",
         age: "年龄 *",
@@ -209,7 +205,6 @@
         guestType: "居住地は日本ですか？ *",
         typeForeign: "いいえ — 海外ゲスト（パスポート必要）",
         typeJapan: "はい — 日本ゲスト・在住者（パスポート不要）",
-        yourEmail: 'ご担当者メールアドレス <span class="hint">(任意)</span>',
         guestName: "宿泊者氏名 *",
         dob: "生年月日 *",
         age: "年齢 *",
@@ -263,7 +258,6 @@
       document.getElementById("t-guestType").textContent = t.guestType;
       document.getElementById("t-type-foreign").textContent = t.typeForeign;
       document.getElementById("t-type-japan").textContent = t.typeJapan;
-      document.getElementById("t-yourEmail").innerHTML = t.yourEmail;
       document.getElementById("t-guestName").textContent = t.guestName;
       document.getElementById("t-dob").textContent = t.dob;
       document.getElementById("t-age").textContent = t.age;
@@ -354,7 +348,6 @@
         const payload = {
           property: form.property.value.trim(),
           guestType: form.guestType.value,
-          yourEmail: form.yourEmail.value.trim(),
           guestName: form.guestName.value.trim(),
           dob: form.dob.value,
           age: form.age.value,
