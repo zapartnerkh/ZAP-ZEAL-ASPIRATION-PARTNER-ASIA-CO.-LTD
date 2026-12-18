@@ -40,9 +40,9 @@
     </div>
 
     <h1 id="t-title">Neyagawa Guest Registration</h1>
-    <p class="sub" id="t-sub">Please select your property and guest type, fill in your stay details, and upload a passport photo if required.</p>
+    <p class="sub" id="t-sub">Please select your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.</p>
 
-    <form id="regForm">
+    <form id="regForm" autocomplete="off">
       <div class="grid">
         <div>
           <label for="property" id="t-property">Property / Room *</label>
@@ -54,10 +54,10 @@
         </div>
 
         <div>
-          <label for="guestType" id="t-guestType">Guest Type *</label>
+          <label for="guestType" id="t-guestType">Do you live in Japan? *</label>
           <select id="guestType" name="guestType" required>
-            <option value="foreign" id="t-type-foreign">Overseas / Foreign Guest (Passport required)</option>
-            <option value="japan" id="t-type-japan">Japan Guest / Resident (No passport needed)</option>
+            <option value="foreign" id="t-type-foreign">No — Overseas / Foreign Guest (Passport required)</option>
+            <option value="japan" id="t-type-japan">Yes — Japan Guest / Resident (No passport needed)</option>
           </select>
         </div>
 
@@ -118,7 +118,7 @@
 
         <div>
           <label for="nationality" id="t-nationality">Nationality *</label>
-          <input type="text" id="nationality" name="nationality" value="China" required />
+          <input type="text" id="nationality" name="nationality" value="" placeholder="e.g. Japan, China, USA" autocomplete="off" required />
         </div>
 
         <div>
@@ -153,12 +153,12 @@
       en: {
         pageTitle: "Guest Registration | Neyagawa",
         title: "Neyagawa Guest Registration",
-        sub: "Please select your property and guest type, fill in your stay details, and upload a passport photo if required.",
+        sub: "Please select your property and whether you live in Japan, fill in your stay details, and upload a passport photo if required.",
         property: "Property / Room *",
         propPlaceholder: "-- Select Property --",
-        guestType: "Guest Type *",
-        typeForeign: "Overseas / Foreign Guest (Passport required)",
-        typeJapan: "Japan Guest / Resident (No passport needed)",
+        guestType: "Do you live in Japan? *",
+        typeForeign: "No — Overseas / Foreign Guest (Passport required)",
+        typeJapan: "Yes — Japan Guest / Resident (No passport needed)",
         yourEmail: 'Your Email <span class="hint">(Optional)</span>',
         guestName: "Guest Name *",
         dob: "Date of Birth *",
@@ -171,6 +171,7 @@
         prevStay: "Previous Stay",
         nextStay: "Next Stay",
         nationality: "Nationality *",
+        nationalityPlaceholder: "e.g. Japan, China, USA",
         domicile: "Domicile in Japan? *",
         yes: "Yes",
         no: "No",
@@ -184,12 +185,12 @@
       zh: {
         pageTitle: "住宿登记表 | Neyagawa",
         title: "Neyagawa 住宿登记表",
-        sub: "请选择房源和住客类型，填写住宿信息；海外住客需上传护照照片，日本住客无需上传。",
+        sub: "请选择房源及是否居住在日本，填写住宿信息；海外住客需上传护照照片，日本住客无需上传。",
         property: "入住房间 / 房源 *",
         propPlaceholder: "-- 请选择房间 --",
-        guestType: "住客类型 *",
-        typeForeign: "海外/外国住客（需护照）",
-        typeJapan: "日本住客/居民（无需护照）",
+        guestType: "您是否居住在日本？ *",
+        typeForeign: "否 — 海外/外国住客（需护照）",
+        typeJapan: "是 — 日本住客/居民（无需护照）",
         yourEmail: '您的邮箱 <span class="hint">(选填)</span>',
         guestName: "入住人姓名 *",
         dob: "出生日期 *",
@@ -202,6 +203,7 @@
         prevStay: "前泊地",
         nextStay: "下一目的地",
         nationality: "国籍 *",
+        nationalityPlaceholder: "例如：日本、中国、美国",
         domicile: "在日本是否有住所 *",
         yes: "是",
         no: "否",
@@ -215,12 +217,12 @@
       ja: {
         pageTitle: "宿泊者名簿 | Neyagawa",
         title: "Neyagawa 宿泊者名簿",
-        sub: "物件と区分を選択し、必要事項をご入力ください。日本在住・日本人ゲストはパスポート不要です。",
+        sub: "物件と日本在住の有無を選択し、必要事項をご入力ください。日本在住・日本人ゲストはパスポート不要です。",
         property: "宿泊施設 / 部屋 *",
         propPlaceholder: "-- 部屋を選択してください --",
-        guestType: "宿泊者区分 *",
-        typeForeign: "海外ゲスト（パスポート必要）",
-        typeJapan: "日本ゲスト・在住者（パスポート不要）",
+        guestType: "居住地は日本ですか？ *",
+        typeForeign: "いいえ — 海外ゲスト（パスポート必要）",
+        typeJapan: "はい — 日本ゲスト・在住者（パスポート不要）",
         yourEmail: 'ご担当者メールアドレス <span class="hint">(任意)</span>',
         guestName: "宿泊者氏名 *",
         dob: "生年月日 *",
@@ -233,6 +235,7 @@
         prevStay: "前泊地",
         nextStay: "行先地",
         nationality: "国籍 *",
+        nationalityPlaceholder: "例：日本、中国、アメリカ",
         domicile: "日本に住所を有しますか *",
         yes: "はい",
         no: "いいえ",
@@ -264,14 +267,8 @@
       if (isJapan) {
         passportNumInput.value = "";
         passportPhotoInput.value = "";
-        if (nationalityInput.value === "China" || !nationalityInput.value) {
-          nationalityInput.value = "Japan";
-        }
         domicileSelect.value = "はい / 是 / Yes";
       } else {
-        if (nationalityInput.value === "Japan") {
-          nationalityInput.value = "China";
-        }
         domicileSelect.value = "いいえ / 否 / No";
       }
     }
@@ -299,6 +296,7 @@
       document.getElementById("t-prevStay").textContent = t.prevStay;
       document.getElementById("t-nextStay").textContent = t.nextStay;
       document.getElementById("t-nationality").textContent = t.nationality;
+      nationalityInput.placeholder = t.nationalityPlaceholder;
       document.getElementById("t-domicile").textContent = t.domicile;
       document.getElementById("t-yes").textContent = t.yes;
       document.getElementById("t-no").textContent = t.no;
