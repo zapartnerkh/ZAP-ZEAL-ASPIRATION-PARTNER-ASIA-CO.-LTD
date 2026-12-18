@@ -25,7 +25,7 @@ const siteMetadata = {
     description: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD. — AI-supported short-term rental and hotel management in Japan at ¥8,000 / month / listing (excluding tax), managing 2,000 listings across Japan, Cambodia & Indonesia.",
   },
   ja: {
-    title: "ZAP | 日本・カンボジア・インドネシアの民泊運営代行・コンサルティング",
+    title: "民泊・ホテル運営代行 - zapartner.com",
     description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1リスティング（税別） で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAPツアーズも提供しています。",
   },
   zh: {
