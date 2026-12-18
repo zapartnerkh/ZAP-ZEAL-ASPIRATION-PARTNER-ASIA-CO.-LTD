@@ -8,7 +8,7 @@ const nextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
         ],
       },
     ];
@@ -31,6 +31,12 @@ const nextConfig = {
       { source: "/:locale/tour-phnom-penh-museum-wat-phnom", destination: "/:locale/tour-phnom-penh-half-day", permanent: true },
       { source: "/:locale/tour-bokor-mountain", destination: "/:locale/service-tours", permanent: true },
       { source: "/:locale/tour-kampot-kep", destination: "/:locale/service-tours", permanent: true },
+      { source: "/guest-register", destination: "/guest-register/tabata", permanent: false },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/guest-register/tabata", destination: "/guest-register-tabata.html" },
     ];
   },
 };
