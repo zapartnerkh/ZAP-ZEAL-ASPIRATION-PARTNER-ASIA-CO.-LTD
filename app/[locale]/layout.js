@@ -21,7 +21,7 @@ export function generateStaticParams() { return locales.map((locale) => ({ local
 
 const siteMetadata = {
   en: {
-    title: "ZAP | Short-Term Rental Management & Consulting in Japan, Cambodia & Indonesia",
+    title: "民泊・ホテル運営代行 | ZAP",
     description: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD. — AI-supported short-term rental and hotel management in Japan at ¥8,000 / month / listing (excluding tax), managing 2,000 listings across Japan, Cambodia & Indonesia.",
   },
   ja: {
