@@ -367,7 +367,8 @@ export default function Effects({ locale, slug }) {
       const photoHandlers = photos.map((photo, index) => {
         photo.tabIndex = 0;
         photo.setAttribute("role", "button");
-        photo.setAttribute("aria-label", `${photo.alt} — view full screen`);
+        const fullScreenLabel = locale === "zh" ? "查看大图" : locale === "ja" ? "拡大表示" : "View full screen";
+        photo.setAttribute("aria-label", `${photo.alt} — ${fullScreenLabel}`);
         const onClick = () => open(index);
         const onPhotoKey = (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(index); } };
         photo.addEventListener("click", onClick);

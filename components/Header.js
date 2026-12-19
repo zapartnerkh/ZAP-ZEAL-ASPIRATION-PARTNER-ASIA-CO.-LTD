@@ -31,9 +31,15 @@ const FLAGS = {
 };
 
 const CALL_LABEL = { en: "Call Us", ja: "お電話", zh: "致电咨询" };
+const ARIA_LABELS = {
+  en: { language: "Language selector", home: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. Home", main: "Main", open: "Open menu", close: "Close menu", mobile: "Mobile navigation" },
+  ja: { language: "言語選択", home: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. ホーム", main: "メインナビゲーション", open: "メニューを開く", close: "メニューを閉じる", mobile: "モバイルナビゲーション" },
+  zh: { language: "语言选择", home: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. 首页", main: "主导航", open: "打开菜单", close: "关闭菜单", mobile: "移动导航" },
+};
 
 export default function Header({ locale }) {
   const path = usePathname() || `/${locale}`;
+  const aria = ARIA_LABELS[locale] || ARIA_LABELS.en;
   const rest = path.split("/").slice(2).join("/");
   const [open, setOpen] = useState(null);         // desktop dropdown
   const [mobile, setMobile] = useState(false);    // mobile left slide-out drawer
@@ -65,7 +71,7 @@ export default function Header({ locale }) {
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-zap-red border-b border-red-100 shadow-sm">
         <div className="bg-zap-red text-white">
-          <nav aria-label="Language selector" className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-2 py-1.5">
+          <nav aria-label={aria.language} className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-2 py-1.5">
             {locales.map((l) => (
               <a key={l} href={`/${l}${rest ? "/" + rest : ""}`} hrefLang={l}
                 aria-current={l === locale ? "true" : undefined}
@@ -82,7 +88,7 @@ export default function Header({ locale }) {
           </nav>
         </div>
         <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 py-3">
-          <a href={`/${locale}`} className="flex items-center gap-2 sm:gap-3 min-w-0 shrink" aria-label="ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. Home">
+          <a href={`/${locale}`} className="flex items-center gap-2 sm:gap-3 min-w-0 shrink" aria-label={aria.home}>
             <img src={site.logo} alt="ZAP logo" className="h-[38px] sm:h-[42px] w-auto shrink-0" />
             <span className="flex min-w-0 flex-col leading-tight text-neutral-900">
               {locale === "ja" ? (
@@ -91,7 +97,7 @@ export default function Header({ locale }) {
               <span className="truncate sm:whitespace-nowrap text-[.7rem] sm:text-[.8rem] font-extrabold tracking-tight">ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD.</span>
             </span>
           </a>
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="Main">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label={aria.main}>
             {items.map((it, i) => it.kids.length === 0 ? (
               <a key={i} href={href(it.slug)}
                 className={"whitespace-nowrap px-2 xl:px-3 py-2 rounded-md text-[13px] xl:text-sm font-semibold " + (active(it.slug) ? "text-white bg-zap-red" : "text-neutral-700 hover:bg-zap-soft")}>
@@ -132,7 +138,7 @@ export default function Header({ locale }) {
           <button
             type="button"
             className="lg:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-zap-red text-white shadow-sm hover:bg-zap-crimson transition-colors"
-            aria-label="Open menu"
+            aria-label={aria.open}
             aria-expanded={mobile}
             aria-controls="mobile-nav"
             onClick={() => setMobile(true)}
@@ -149,7 +155,7 @@ export default function Header({ locale }) {
         id="mobile-nav"
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile navigation"
+        aria-label={aria.mobile}
         aria-hidden={!mobile}
         className={"fixed inset-0 z-[100000] lg:hidden transition-opacity duration-300 " + (mobile ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none")}
       >
@@ -175,7 +181,7 @@ export default function Header({ locale }) {
             <button
               type="button"
               onClick={closeDrawer}
-              aria-label="Close menu"
+              aria-label={aria.close}
               className="inline-flex items-center justify-center h-8 px-3 rounded-full border border-white/80 text-white hover:bg-white/15 transition-colors shrink-0"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
