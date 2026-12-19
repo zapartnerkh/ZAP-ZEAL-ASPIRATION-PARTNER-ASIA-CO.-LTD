@@ -76,6 +76,8 @@ const orgJsonLd = {
       "@type": "Organization",
       "@id": "https://zapartner.com/#organization",
       name: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD.",
+      alternateName: "ZAP",
+      description: "ZAP is a Cambodia-based company providing short-term rental and hotel operations support, multilingual guest communication, and related business services.",
       url: "https://zapartner.com",
       logo: "https://zapartner.com/img/logo.png",
       email: "info@zapartner-kh.com",
@@ -83,7 +85,7 @@ const orgJsonLd = {
       foundingDate: "2017-07-01",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Krong Siem Reap",
+        addressLocality: "Phnom Penh",
         addressCountry: "KH",
       },
       sameAs: [
@@ -96,7 +98,8 @@ const orgJsonLd = {
       "@type": "WebSite",
       "@id": "https://zapartner.com/#website",
       url: "https://zapartner.com",
-      name: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD.",
+      name: "ZAP",
+      alternateName: "民泊・ホテル運営代行 | ZAP",
       publisher: { "@id": "https://zapartner.com/#organization" },
       inLanguage: ["en", "ja", "zh-CN"],
     },
