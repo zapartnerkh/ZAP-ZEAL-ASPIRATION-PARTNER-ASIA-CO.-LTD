@@ -47,7 +47,8 @@ export default function Header({ locale }) {
   const [mobileSub, setMobileSub] = useState(null);
   const items = site.nav[locale] || site.nav.en || [];
   const href = (slug) => (slug === "home" ? `/${locale}` : `/${locale}/${slug}`);
-  const active = (slug) => path === href(slug);
+  const itemHref = (item) => item.href || href(item.slug);
+  const active = (slug) => Boolean(slug) && path === href(slug);
 
   useEffect(() => {
     if (!mobile) return;
@@ -117,7 +118,9 @@ export default function Header({ locale }) {
                   aria-haspopup="true"
                   onClick={() => setOpen(open === i ? null : i)}
                   className={"whitespace-nowrap px-2 xl:px-3 py-2 rounded-md text-[13px] xl:text-sm font-semibold transition-colors " +
-                    (open === i ? "bg-zap-soft text-zap-red" : "text-neutral-700 hover:bg-zap-soft hover:text-zap-red")}
+                    (active(it.slug)
+                      ? "text-white bg-zap-red"
+                      : open === i ? "bg-zap-soft text-zap-red" : "text-neutral-700 hover:bg-zap-soft hover:text-zap-red")}
                 >
                   {it.label} ▾
                 </button>
@@ -125,7 +128,10 @@ export default function Header({ locale }) {
                   <div className="absolute left-0 top-full pt-1.5 z-50">
                     <div className="min-w-[240px] bg-white border border-red-100 rounded-xl shadow-lg p-2">
                       {it.kids.map((k) => (
-                        <a key={k.slug} href={href(k.slug)} onClick={() => setOpen(null)}
+                        <a key={k.slug || k.href} href={itemHref(k)}
+                          target={k.external ? "_blank" : undefined}
+                          rel={k.external ? "noopener noreferrer" : undefined}
+                          onClick={() => setOpen(null)}
                           className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-zap-soft hover:text-zap-red">{k.label}</a>
                       ))}
                     </div>
@@ -281,8 +287,10 @@ export default function Header({ locale }) {
                     <div className="mx-6 mb-2 border-t border-dashed border-neutral-300 divide-y divide-neutral-100">
                       {it.kids.map((k) => (
                         <a
-                          key={k.slug}
-                          href={href(k.slug)}
+                          key={k.slug || k.href}
+                          href={itemHref(k)}
+                          target={k.external ? "_blank" : undefined}
+                          rel={k.external ? "noopener noreferrer" : undefined}
                           onClick={closeDrawer}
                           className="block py-3 pl-4 pr-2 text-sm font-medium text-neutral-700 hover:text-zap-red transition-colors"
                         >
