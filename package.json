@@ -10,7 +10,8 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "convert:content": "node scripts/convert-html-to-js.js"
+    "convert:content": "node scripts/convert-html-to-js.js",
+    "build:blog": "node scripts/build-blog.js"
   },
   "dependencies": {
     "@netlify/plugin-nextjs": "^5.16.9",

@@ -1503,7 +1503,7 @@ img, video, svg, iframe { max-width: 100%; }
   main .rounded-2xl { border-radius: .9rem !important; }
   main button.rounded-full, main a.rounded-full { font-size: .8rem !important; }
   main [class*="px-8"][class*="py-4"], main [class*="px-6"][class*="py-4"], main [class*="px-6"][class*="py-3"] { padding: .55rem 1.1rem !important; font-size: .8rem !important; }
-  .zap-page-cta { padding: .6rem 1.1rem !important; font-size: .82rem !important; }
+  .zap-page-cta { padding: .7rem 1.1rem !important; font-size: .82rem !important; min-height: 44px; }
 
   /* Stays */
   .zap-stay-filters button, .zap-stay-filters .zap-stay-chip { font-size: .78rem !important; padding: 5px 12px !important; }

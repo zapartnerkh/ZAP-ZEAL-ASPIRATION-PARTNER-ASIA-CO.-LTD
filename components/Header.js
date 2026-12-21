@@ -78,7 +78,7 @@ export default function Header({ locale }) {
                 aria-current={l === locale ? "true" : undefined}
                 aria-label={langFull[l]}
                 title={langFull[l]}
-                className={"inline-flex items-center gap-2 rounded-lg px-2.5 md:px-3.5 py-1 md:py-1.5 text-sm font-semibold transition-colors " +
+                className={"inline-flex items-center justify-center gap-2 rounded-lg min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 px-2.5 md:px-3.5 py-1 md:py-1.5 text-sm font-semibold transition-colors " +
                   (l === locale
                     ? "bg-white text-zap-red font-bold shadow-sm"
                     : "text-white/90 hover:bg-white/15 hover:text-white")}>
@@ -143,7 +143,7 @@ export default function Header({ locale }) {
           </nav>
           <button
             type="button"
-            className="lg:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-zap-red text-white shadow-sm hover:bg-zap-crimson transition-colors"
+            className="lg:hidden shrink-0 inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-zap-red text-white shadow-sm hover:bg-zap-crimson transition-colors"
             aria-label={aria.open}
             aria-expanded={mobile}
             aria-controls="mobile-nav"
@@ -163,7 +163,7 @@ export default function Header({ locale }) {
         aria-modal="true"
         aria-label={aria.mobile}
         aria-hidden={!mobile}
-        className={"fixed inset-0 z-[100000] lg:hidden transition-opacity duration-300 " + (mobile ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none")}
+        className={"fixed inset-0 z-[100010] lg:hidden transition-opacity duration-300 " + (mobile ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none")}
       >
         {/* Dimmed backdrop */}
         <div
@@ -188,7 +188,7 @@ export default function Header({ locale }) {
               type="button"
               onClick={closeDrawer}
               aria-label={aria.close}
-              className="inline-flex items-center justify-center h-8 px-3 rounded-full border border-white/80 text-white hover:bg-white/15 transition-colors shrink-0"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 rounded-full border border-white/80 text-white hover:bg-white/15 transition-colors shrink-0"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" />
