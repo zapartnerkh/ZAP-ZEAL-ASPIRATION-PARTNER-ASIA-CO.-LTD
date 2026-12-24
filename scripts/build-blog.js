@@ -20,7 +20,7 @@ function inline(text) {
   return parts
     .map((part) => {
       if (/^<br/i.test(part)) return "<br>";
-      let s = esc(part);
+      let s = esc(part);       s = s.replace(/!\[([^\]]*)\]\((\/[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" />');
       s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
