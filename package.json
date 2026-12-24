@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:worker": "opennextjs-cloudflare build",
+    "build": "node scripts/build-blog.js && next build",
+    "build:worker": "node scripts/build-blog.js && opennextjs-cloudflare build",
     "start": "next start",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "preview": "node scripts/build-blog.js && opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "node scripts/build-blog.js && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "node scripts/build-blog.js && opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "convert:content": "node scripts/convert-html-to-js.js",
     "build:blog": "node scripts/build-blog.js"
   },
