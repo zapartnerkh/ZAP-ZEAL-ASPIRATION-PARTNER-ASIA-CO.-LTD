@@ -6,7 +6,8 @@
 import { notFound } from "next/navigation";
 import Page, { loadPageHtml } from "../../../components/Page";
 import Effects from "../../../components/Effects";
-import { ArticleList } from "../../../components/Blog";
+import FeaturedArticles from "../../../components/FeaturedArticles";
+import LatestArticlesSection from "../../../components/LatestArticlesSection";
 import { locales } from "../../../lib/i18n";
 import { extractPageMeta } from "../../../lib/seo";
 
@@ -35,14 +36,16 @@ export default async function Insights({ params }) {
   const idx = innerHtml.indexOf(marker);
   const before = idx >= 0 ? innerHtml.slice(0, idx) : innerHtml;
   const after = idx >= 0 ? innerHtml.slice(idx) : "";
+  const introMatch = before.match(/^([\s\S]*?<p class="zap-page-intro">[\s\S]*?<\/p>)/i);
+  const introHtml = introMatch ? introMatch[1] : before;
   return (
     <main id="main-content">
       <section className="page-view bg-white" id="view-insights">
         <div className="zap-lang-panel is-active" data-zap-lang="ja">
           <div className="zap-page-wrap">
-            <div dangerouslySetInnerHTML={{ __html: before }} />
-            <h2 className="zap-page-h2">最新記事</h2>
-            <ArticleList />
+            <div dangerouslySetInnerHTML={{ __html: introHtml }} />
+            <FeaturedArticles />
+            <LatestArticlesSection />
             <div dangerouslySetInnerHTML={{ __html: after }} />
           </div>
         </div>

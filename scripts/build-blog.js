@@ -130,10 +130,10 @@ function mdToHtml(md) {
 
 function parseArticle(file) {
   const raw = fs.readFileSync(path.join(srcDir, file), "utf8");
-  const fm = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+  const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!fm) throw new Error(`${file}: missing frontmatter (title/description/date)`);
   const meta = {};
-  for (const l of fm[1].split("\n")) {
+  for (const l of fm[1].split(/\r?\n/)) {
     const m = l.match(/^(\w+):\s*(.*)$/);
     if (m) meta[m[1]] = m[2].trim();
   }
