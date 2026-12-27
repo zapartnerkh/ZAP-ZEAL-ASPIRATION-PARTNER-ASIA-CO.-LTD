@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import site from "../lib/site.json";
 import { locales, langFull } from "../lib/i18n";
+import { SeasonalSantaHat } from "./SeasonalSnow";
 
 const FLAGS = {
   ja: (
@@ -37,7 +38,7 @@ const ARIA_LABELS = {
   zh: { language: "语言选择", home: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. 首页", main: "主导航", open: "打开菜单", close: "关闭菜单", mobile: "移动导航" },
 };
 
-export default function Header({ locale }) {
+export default function Header({ locale, seasonal = true }) {
   const path = usePathname() || `/${locale}`;
   const aria = ARIA_LABELS[locale] || ARIA_LABELS.en;
   const rest = path.split("/").slice(2).join("/");
@@ -90,7 +91,10 @@ export default function Header({ locale }) {
         </div>
         <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 py-3">
           <a href={`/${locale}`} className="flex items-center gap-2 sm:gap-3 min-w-0 shrink" aria-label={aria.home}>
-            <img src={site.logo} alt="ZAP logo" className="h-[38px] sm:h-[42px] w-auto shrink-0" />
+            <span className="relative inline-flex shrink-0">
+              <img src={site.logo} alt="ZAP logo" className="h-[38px] sm:h-[42px] w-auto shrink-0" />
+              <SeasonalSantaHat enabled={seasonal} />
+            </span>
             <span className="flex min-w-0 flex-col leading-tight text-neutral-900">
               {locale === "ja" ? (
                 <span className="whitespace-nowrap text-[.62rem] sm:text-[.66rem] font-semibold uppercase tracking-[.18em] text-zap-red">民泊・ホテル運営代行</span>

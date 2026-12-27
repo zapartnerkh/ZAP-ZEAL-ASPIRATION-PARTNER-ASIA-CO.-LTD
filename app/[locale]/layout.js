@@ -4,6 +4,7 @@ import { locales, htmlLang } from "../../lib/i18n";
 import Header from "../../components/Header";
 import CookieConsent from "../../components/CookieConsent";
 import SupportWidget from "../../components/SupportWidget";
+import SeasonalSnow from "../../components/SeasonalSnow";
 
 // Import footer content statically for Cloudflare compatibility
 import footerEn from "../../lib/content/en/_footer.js";
@@ -111,6 +112,7 @@ export default async function RootLayout({ children, params }) {
   if (!locales.includes(locale)) notFound();
   const content = footerContent[locale] || footerContent.en;
   const footer = content.footer;
+  const seasonalSnowEnabled = process.env.SEASONAL_SNOW !== "false";
   return (
     <html lang={htmlLang[locale]}>
       <head>
@@ -121,9 +123,10 @@ export default async function RootLayout({ children, params }) {
       </head>
       <body>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[99999] focus:rounded-lg focus:bg-zap-red focus:px-4 focus:py-2 focus:text-white">Skip to main content</a>
-        <Header locale={locale} />
+        <Header locale={locale} seasonal={seasonalSnowEnabled} />
         {children}
         <div dangerouslySetInnerHTML={{ __html: footer }} />
+        <SeasonalSnow enabled={seasonalSnowEnabled} />
         <CookieConsent locale={locale} />
         <SupportWidget locale={locale} />
       </body>
