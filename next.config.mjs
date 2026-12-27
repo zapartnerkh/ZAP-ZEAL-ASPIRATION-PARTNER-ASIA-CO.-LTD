@@ -15,7 +15,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/", destination: "/ja", permanent: false },
       { source: "/privacy-policy", destination: "/en/privacy-policy", permanent: false },
       { source: "/terms-and-conditions", destination: "/en/terms-and-conditions", permanent: false },
       { source: "/services", destination: "/ja/service-japan", permanent: true },
