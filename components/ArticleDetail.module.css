@@ -1081,17 +1081,23 @@
   }
 
   .endCta {
-    padding: 1.5rem 1.2rem;
+    padding: 1.35rem 1rem;
   }
 
   .endCtaActions {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
   }
 
   .ctaPrimary,
   .ctaSecondary {
-    width: 100%;
-    min-height: 50px;
+    flex: 1 1 auto;
+    width: auto;
+    min-height: 48px;
+    padding: 0.6rem 0.7rem;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .authorCard {

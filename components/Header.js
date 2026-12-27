@@ -7,13 +7,13 @@ import { SeasonalSantaHat } from "./SeasonalSnow";
 
 const FLAGS = {
   ja: (
-    <svg viewBox="0 0 24 16" className="w-[26px] h-[18px] rounded-[3px] shrink-0 border border-black/10" aria-hidden="true">
+    <svg viewBox="0 0 24 16" className="w-[20px] h-[14px] md:w-[22px] md:h-[15px] rounded-[2px] shrink-0 border border-black/10" aria-hidden="true">
       <rect width="24" height="16" fill="#fff" />
       <circle cx="12" cy="8" r="4.5" fill="#bc002d" />
     </svg>
   ),
   en: (
-    <svg viewBox="0 0 24 16" className="w-[26px] h-[18px] rounded-[3px] shrink-0 border border-black/10" aria-hidden="true">
+    <svg viewBox="0 0 24 16" className="w-[20px] h-[14px] md:w-[22px] md:h-[15px] rounded-[2px] shrink-0 border border-black/10" aria-hidden="true">
       <rect width="24" height="16" fill="#fff" />
       <rect y="0" width="24" height="2" fill="#b22234" />
       <rect y="4" width="24" height="2" fill="#b22234" />
@@ -24,7 +24,7 @@ const FLAGS = {
     </svg>
   ),
   zh: (
-    <svg viewBox="0 0 24 16" className="w-[26px] h-[18px] rounded-[3px] shrink-0 border border-black/10" aria-hidden="true">
+    <svg viewBox="0 0 24 16" className="w-[20px] h-[14px] md:w-[22px] md:h-[15px] rounded-[2px] shrink-0 border border-black/10" aria-hidden="true">
       <rect width="24" height="16" fill="#de2910" />
       <polygon points="5,2.5 5.8,4.9 8.3,4.9 6.3,6.3 7.1,8.7 5,7.2 2.9,8.7 3.7,6.3 1.7,4.9 4.2,4.9" fill="#ffde00" />
     </svg>
@@ -73,13 +73,13 @@ export default function Header({ locale, seasonal = true }) {
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-zap-red border-b border-red-100 shadow-sm">
         <div className="bg-zap-red text-white">
-          <nav aria-label={aria.language} className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-2 py-1.5">
+          <nav aria-label={aria.language} className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-1.5 py-1">
             {locales.map((l) => (
               <a key={l} href={`/${l}${rest ? "/" + rest : ""}`} hrefLang={l}
                 aria-current={l === locale ? "true" : undefined}
                 aria-label={langFull[l]}
                 title={langFull[l]}
-                className={"inline-flex items-center justify-center gap-2 rounded-lg min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 px-2.5 md:px-3.5 py-1 md:py-1.5 text-sm font-semibold transition-colors " +
+                className={"inline-flex items-center justify-center gap-1.5 rounded-md min-h-[28px] min-w-[32px] md:min-h-0 md:min-w-0 px-1.5 md:px-3 py-1 text-xs md:text-[13px] font-semibold transition-colors " +
                   (l === locale
                     ? "bg-white text-zap-red font-bold shadow-sm"
                     : "text-white/90 hover:bg-white/15 hover:text-white")}>
