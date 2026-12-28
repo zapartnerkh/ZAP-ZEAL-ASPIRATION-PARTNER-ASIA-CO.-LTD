@@ -49,7 +49,7 @@ export default function Header({ locale, seasonal = true }) {
   const items = site.nav[locale] || site.nav.en || [];
   const href = (slug) => (slug === "home" ? `/${locale}` : `/${locale}/${slug}`);
   const itemHref = (item) => item.href || href(item.slug);
-  const active = (slug) => Boolean(slug) && path === href(slug);
+  const active = (slug) => Boolean(slug) && (path === href(slug) || (slug === "home" && path === "/"));
 
   useEffect(() => {
     if (!mobile) return;
