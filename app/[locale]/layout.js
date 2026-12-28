@@ -26,8 +26,8 @@ const siteMetadata = {
     description: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD. — AI-supported short-term rental and hotel management in Japan at ¥8,000 / month / listing (excluding tax), managing 2,000 listings across Japan, Cambodia & Indonesia.",
   },
   ja: {
-    title: "民泊・ホテル運営代行 | ZAP",
-    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1リスティング（税別） で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAPツアーズも提供しています。",
+    title: "民泊・ホテル運営代行 | ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）",
+    description: "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営代行を月額8,000円（税別）／1リスティングで提供。約2,000リスティングの実績と24時間365日有人サポートで、ゲスト対応・電話・OTA実務から海外民泊運営・カンボジア資産相談・ZAPツアーズまで支えます。",
   },
   zh: {
     title: "ZAP | 日本·柬埔寨·印度尼西亚民宿托管与咨询服务",
@@ -42,18 +42,23 @@ export async function generateMetadata({ params }) {
   return {
     title: m.title,
     description: m.description,
-    metadataBase: new URL("https://zapartner.com"),
-
+    metadataBase: new URL("https://www.zapartner.com"),
+    robots: { index: true, follow: true },
     alternates: {
-      canonical: `/${locale}`,
-      languages: { ja: "/ja", en: "/en", "zh-CN": "/zh", "x-default": "/ja" },
+      canonical: `https://www.zapartner.com/${locale}`,
+      languages: {
+        ja: "https://www.zapartner.com/ja",
+        en: "https://www.zapartner.com/en",
+        "zh-CN": "https://www.zapartner.com/zh",
+        "x-default": "https://www.zapartner.com/ja",
+      },
     },
     openGraph: {
       type: "website",
       siteName: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD.",
       title: m.title,
       description: m.description,
-      url: `/${locale}`,
+      url: `https://www.zapartner.com/${locale}`,
       locale: locale === "zh" ? "zh_CN" : locale === "ja" ? "ja_JP" : "en_US",
       images: [{ url: "/img/h1.png", width: 1200, height: 630, alt: "ZAP — connecting Japan, Cambodia and Indonesia" }],
     },
@@ -75,12 +80,12 @@ const orgJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://zapartner.com/#organization",
+      "@id": "https://www.zapartner.com/#organization",
       name: "ZAP ZEAL ASPIRATION PARTNER ASIA CO., LTD.",
-      alternateName: "ZAP",
+      alternateName: ["ZAP", "ZAPARTNER"],
       description: "ZAP is a Cambodia-based company providing short-term rental and hotel operations support, multilingual guest communication, and related business services.",
-      url: "https://zapartner.com",
-      logo: "https://zapartner.com/img/logo.png",
+      url: "https://www.zapartner.com/ja",
+      logo: "https://www.zapartner.com/img/logo.png",
       email: "info@zapartner-kh.com",
       telephone: orgTelephone,
       foundingDate: "2017-07-01",
@@ -97,11 +102,11 @@ const orgJsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://zapartner.com/#website",
-      url: "https://zapartner.com",
+      "@id": "https://www.zapartner.com/#website",
+      url: "https://www.zapartner.com/ja",
       name: "ZAP",
-      alternateName: "民泊・ホテル運営代行 | ZAP",
-      publisher: { "@id": "https://zapartner.com/#organization" },
+      alternateName: ["ZAPARTNER", "民泊・ホテル運営代行 | ZAP"],
+      publisher: { "@id": "https://www.zapartner.com/#organization" },
       inLanguage: ["en", "ja", "zh-CN"],
     },
   ],
@@ -120,7 +125,7 @@ export default async function RootLayout({ children, params }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;800;900&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...orgJsonLd, "@graph": orgJsonLd["@graph"].map((node) => node["@id"] === "https://zapartner.com/#organization" ? { ...node, telephone: orgTelephone[locale] || orgTelephone.en } : node) }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...orgJsonLd, "@graph": orgJsonLd["@graph"].map((node) => node["@id"] === "https://www.zapartner.com/#organization" ? { ...node, telephone: orgTelephone[locale] || orgTelephone.en } : node) }) }} />
       </head>
       <body>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[99999] focus:rounded-lg focus:bg-zap-red focus:px-4 focus:py-2 focus:text-white">Skip to main content</a>

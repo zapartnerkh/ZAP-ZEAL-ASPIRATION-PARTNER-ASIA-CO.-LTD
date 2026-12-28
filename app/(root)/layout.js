@@ -1,21 +1,26 @@
 import "../globals.css";
 
 export const metadata = {
-  title: "民泊・ホテル運営代行 | ZAP",
+  title: "民泊・ホテル運営代行 | ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）",
   description:
-    "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1リスティング（税別） で代行。2,000リスティングの運営実績を活かし、世界の民泊運営、カンボジア資産コンサルティング、ZAPツアーズも提供しています。",
-  metadataBase: new URL("https://zapartner.com"),
+    "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営代行を月額8,000円（税別）／1リスティングで提供。約2,000リスティングの実績と24時間365日有人サポートで、ゲスト対応・電話・OTA実務から海外民泊運営・カンボジア資産相談・ZAPツアーズまで支えます。",
+  metadataBase: new URL("https://www.zapartner.com"),
   alternates: {
-    canonical: "/ja",
-    languages: { ja: "/ja", en: "/en", "zh-CN": "/zh", "x-default": "/ja" },
+    canonical: "https://www.zapartner.com/ja",
+    languages: {
+      ja: "https://www.zapartner.com/ja",
+      en: "https://www.zapartner.com/en",
+      "zh-CN": "https://www.zapartner.com/zh",
+      "x-default": "https://www.zapartner.com/ja",
+    },
   },
   openGraph: {
     type: "website",
     siteName: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD.",
-    title: "民泊・ホテル運営代行 | ZAP",
+    title: "民泊・ホテル運営代行 | ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）",
     description:
-      "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営を ¥8,000 / 月 / 1リスティング（税別） で代行。",
-    url: "/",
+      "ZAP（ZEAL ASPIRATION PARTNER ASIA CO., LTD.）は、日本の民泊・ホテル運営代行を月額8,000円（税別）／1リスティングで提供。約2,000リスティングの実績と24時間365日有人サポートで宿泊運営を支えます。",
+    url: "https://www.zapartner.com/ja",
     locale: "ja_JP",
     images: [
       {

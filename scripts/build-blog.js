@@ -168,7 +168,7 @@ console.log(`blog: ${articles.length} article(s) -> lib/blog/articles.js`);
 let sitemap = fs.readFileSync(sitemapFile, "utf8");
 let added = 0;
 for (const a of articles) {
-  const loc = `https://zapartner.com/ja/insights/${a.slug}`;
+  const loc = `https://www.zapartner.com/ja/insights/${a.slug}`;
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     sitemap = sitemap.replace(
       "</urlset>",
