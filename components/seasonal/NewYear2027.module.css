@@ -1,0 +1,294 @@
+/* Happy New Year 2027 ("Elegant Gold Celebration") seasonal accents.
+   Decorative palette only:
+   - Champagne Gold: #C49A52
+   - Warm Ivory:     #F5F2EA
+   - Charcoal:       #252B29
+   Never alters page backgrounds, typography hierarchy, or brand colors. */
+
+/* Small festive gold starburst accent near the ZAP logo */
+.logoAccent {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(37, 43, 41, 0.24));
+  transition: opacity 0.35s ease;
+}
+
+/* Global non-blocking decorative overlay */
+.overlayRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.topGoldRule {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 41;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 154, 82, 0.7) 18%,
+    #f1dba5 50%,
+    rgba(196, 154, 82, 0.7) 82%,
+    transparent 100%
+  );
+}
+
+/* Very subtle firework burst filigree in selected page corners */
+.cornerFirework {
+  position: fixed;
+  width: 66px;
+  height: 66px;
+  opacity: 0.44;
+  pointer-events: none;
+  user-select: none;
+  animation: gentleTwinkle 5.5s ease-in-out infinite;
+}
+
+.cornerTopLeft {
+  top: 106px;
+  left: 12px;
+}
+
+.cornerTopRight {
+  top: 106px;
+  right: 12px;
+  transform: scaleX(-1);
+  animation-delay: 1.8s;
+}
+
+.cornerBottomLeft {
+  bottom: 14px;
+  left: 12px;
+  transform: scaleY(-1);
+  opacity: 0.34;
+  animation-delay: 3.2s;
+}
+
+@keyframes gentleTwinkle {
+  0%, 100% {
+    opacity: 0.36;
+  }
+  50% {
+    opacity: 0.56;
+  }
+}
+
+.sparkleCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+}
+
+/* Centered entrance celebration greeting */
+.centerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 43, 41, 0.42) 0%,
+    rgba(37, 43, 41, 0.24) 60%,
+    rgba(37, 43, 41, 0.08) 100%
+  );
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.centerBackdropClosing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.centerCard {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  padding: 34px 32px 30px;
+  border-radius: 18px;
+  background: linear-gradient(
+    160deg,
+    rgba(37, 43, 41, 0.92) 0%,
+    rgba(28, 33, 31, 0.94) 100%
+  );
+  border: 1.5px solid rgba(196, 154, 82, 0.72);
+  box-shadow:
+    0 22px 54px rgba(18, 22, 20, 0.36),
+    inset 0 0 0 1px rgba(245, 242, 234, 0.12);
+  text-align: center;
+  color: #f5f2ea;
+  backdrop-filter: blur(8px);
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 154, 82, 0.45);
+  background: rgba(245, 242, 234, 0.08);
+  color: #f5f2ea;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background: rgba(196, 154, 82, 0.26);
+  border-color: #ebd39d;
+  outline: none;
+}
+
+.centerOrnamentRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.centerGoldLine {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c49a52, transparent);
+}
+
+.centerStar {
+  width: 18px;
+  height: 18px;
+  color: #ebd39d;
+}
+
+.centerBrand {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e6c989;
+  margin: 0 0 10px;
+}
+
+.centerGreeting {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Noto Serif JP", "Noto Serif SC", serif;
+  font-size: clamp(22px, 3.2vw, 31px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #f5f2ea;
+  text-shadow: 0 2px 14px rgba(196, 154, 82, 0.32);
+}
+
+.centerYearBar {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 234, 0.72);
+}
+
+/* Tablet & Mobile responsive adjustments */
+@media (max-width: 1023px) {
+  .cornerFirework {
+    width: 48px;
+    height: 48px;
+    opacity: 0.36;
+  }
+
+  .cornerTopLeft {
+    top: 96px;
+    left: 8px;
+  }
+
+  .cornerTopRight {
+    top: 96px;
+    right: 8px;
+  }
+
+  .cornerBottomLeft {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .logoAccent {
+    top: -6px;
+    right: -6px;
+    width: 19px;
+    height: 19px;
+  }
+
+  .cornerFirework {
+    width: 36px;
+    height: 36px;
+    opacity: 0.32;
+  }
+
+  .cornerTopLeft {
+    top: 92px;
+    left: 6px;
+  }
+
+  .cornerTopRight {
+    top: 92px;
+    right: 6px;
+  }
+
+  .centerCard {
+    padding: 28px 20px 24px;
+    border-radius: 14px;
+  }
+
+  .centerGreeting {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cornerFirework,
+  .logoAccent,
+  .centerCard,
+  .centerBackdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

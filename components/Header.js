@@ -7,6 +7,7 @@ import { SEASONAL_THEME_IDS } from "../lib/seasonal/calendar";
 import { useSeasonalTheme } from "./seasonal/SeasonalProvider";
 import { SeasonalSantaHat } from "./SeasonalSnow";
 import { KhmerGreetingBadge, KhmerLogoOrnament } from "./seasonal/KhmerNewYear";
+import { NewYearLogoAccent } from "./seasonal/NewYear2027";
 
 const FLAGS = {
   ja: (
@@ -43,6 +44,7 @@ const ARIA_LABELS = {
 
 export default function Header({ locale }) {
   const { activeTheme } = useSeasonalTheme();
+  const isNewYear = activeTheme === SEASONAL_THEME_IDS.NEW_YEAR;
   const isKhmerNewYear = activeTheme === SEASONAL_THEME_IDS.KHMER_NEW_YEAR;
   const isChristmas = activeTheme === SEASONAL_THEME_IDS.CHRISTMAS;
   const path = usePathname() || `/${locale}`;
@@ -103,6 +105,7 @@ export default function Header({ locale }) {
             <span className="relative inline-flex shrink-0">
               <img src={site.logo} alt="ZAP logo" className="h-[38px] sm:h-[42px] w-auto shrink-0" />
               {isChristmas ? <SeasonalSantaHat enabled bypassDateCheck /> : null}
+              {isNewYear ? <NewYearLogoAccent /> : null}
               {isKhmerNewYear ? <KhmerLogoOrnament /> : null}
             </span>
             <span className="flex min-w-0 flex-col leading-tight text-neutral-900">

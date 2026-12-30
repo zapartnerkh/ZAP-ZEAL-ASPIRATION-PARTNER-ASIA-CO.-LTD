@@ -7,6 +7,7 @@ import {
 } from "../../lib/seasonal/calendar";
 import SeasonalSnow from "../SeasonalSnow";
 import KhmerNewYear from "./KhmerNewYear";
+import NewYear2027 from "./NewYear2027";
 
 const SeasonalContext = createContext({
   activeTheme: null,
@@ -38,11 +39,8 @@ export default function SeasonalProvider({ initialTheme = null, children }) {
         return;
       }
 
-      // If server explicitly forced a theme or resolved one, keep calendar in sync on client
-      if (initialTheme) {
-        setActiveTheme(initialTheme);
-        return;
-      }
+      // Always re-evaluate the Asia/Phnom_Penh calendar on the client so static pages
+      // automatically activate/expire across date boundaries without requiring a rebuild.
       setActiveTheme(resolveActiveSeasonalTheme({ now: new Date() }));
     };
 
@@ -55,6 +53,7 @@ export default function SeasonalProvider({ initialTheme = null, children }) {
       {activeTheme === SEASONAL_THEME_IDS.CHRISTMAS && (
         <SeasonalSnow enabled bypassDateCheck />
       )}
+      {activeTheme === SEASONAL_THEME_IDS.NEW_YEAR && <NewYear2027 />}
       {activeTheme === SEASONAL_THEME_IDS.KHMER_NEW_YEAR && <KhmerNewYear />}
     </SeasonalContext.Provider>
   );
