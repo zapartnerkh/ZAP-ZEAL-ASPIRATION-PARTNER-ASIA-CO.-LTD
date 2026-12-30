@@ -3,7 +3,10 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import site from "../lib/site.json";
 import { locales, langFull } from "../lib/i18n";
+import { SEASONAL_THEME_IDS } from "../lib/seasonal/calendar";
+import { useSeasonalTheme } from "./seasonal/SeasonalProvider";
 import { SeasonalSantaHat } from "./SeasonalSnow";
+import { KhmerGreetingBadge, KhmerLogoOrnament } from "./seasonal/KhmerNewYear";
 
 const FLAGS = {
   ja: (
@@ -38,7 +41,10 @@ const ARIA_LABELS = {
   zh: { language: "语言选择", home: "ZAP — ZEAL ASPIRATION PARTNER ASIA CO., LTD. 首页", main: "主导航", open: "打开菜单", close: "关闭菜单", mobile: "移动导航" },
 };
 
-export default function Header({ locale, seasonal = true }) {
+export default function Header({ locale }) {
+  const { activeTheme } = useSeasonalTheme();
+  const isKhmerNewYear = activeTheme === SEASONAL_THEME_IDS.KHMER_NEW_YEAR;
+  const isChristmas = activeTheme === SEASONAL_THEME_IDS.CHRISTMAS;
   const path = usePathname() || `/${locale}`;
   const aria = ARIA_LABELS[locale] || ARIA_LABELS.en;
   const rest = path.split("/").slice(2).join("/");
@@ -73,27 +79,31 @@ export default function Header({ locale, seasonal = true }) {
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-zap-red border-b border-red-100 shadow-sm">
         <div className="bg-zap-red text-white">
-          <nav aria-label={aria.language} className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-1.5 py-1">
-            {locales.map((l) => (
-              <a key={l} href={`/${l}${rest ? "/" + rest : ""}`} hrefLang={l}
-                aria-current={l === locale ? "true" : undefined}
-                aria-label={langFull[l]}
-                title={langFull[l]}
-                className={"inline-flex items-center justify-center gap-1.5 rounded-md min-h-[28px] min-w-[32px] md:min-h-0 md:min-w-0 px-1.5 md:px-3 py-1 text-xs md:text-[13px] font-semibold transition-colors " +
-                  (l === locale
-                    ? "bg-white text-zap-red font-bold shadow-sm"
-                    : "text-white/90 hover:bg-white/15 hover:text-white")}>
-                {FLAGS[l]}
-                <span className="hidden md:inline">{langFull[l]}</span>
-              </a>
-            ))}
-          </nav>
+          <div className={"max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 py-1 " + (isKhmerNewYear ? "justify-between" : "justify-end")}>
+            {isKhmerNewYear ? <KhmerGreetingBadge /> : null}
+            <nav aria-label={aria.language} className="flex items-center justify-end gap-1.5 shrink-0">
+              {locales.map((l) => (
+                <a key={l} href={`/${l}${rest ? "/" + rest : ""}`} hrefLang={l}
+                  aria-current={l === locale ? "true" : undefined}
+                  aria-label={langFull[l]}
+                  title={langFull[l]}
+                  className={"inline-flex items-center justify-center gap-1.5 rounded-md min-h-[28px] min-w-[32px] md:min-h-0 md:min-w-0 px-1.5 md:px-3 py-1 text-xs md:text-[13px] font-semibold transition-colors " +
+                    (l === locale
+                      ? "bg-white text-zap-red font-bold shadow-sm"
+                      : "text-white/90 hover:bg-white/15 hover:text-white")}>
+                  {FLAGS[l]}
+                  <span className="hidden md:inline">{langFull[l]}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
         <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 py-3">
           <a href={`/${locale}`} className="flex items-center gap-2 sm:gap-3 min-w-0 shrink" aria-label={aria.home}>
             <span className="relative inline-flex shrink-0">
               <img src={site.logo} alt="ZAP logo" className="h-[38px] sm:h-[42px] w-auto shrink-0" />
-              <SeasonalSantaHat enabled={seasonal} />
+              {isChristmas ? <SeasonalSantaHat enabled bypassDateCheck /> : null}
+              {isKhmerNewYear ? <KhmerLogoOrnament /> : null}
             </span>
             <span className="flex min-w-0 flex-col leading-tight text-neutral-900">
               {locale === "ja" ? (

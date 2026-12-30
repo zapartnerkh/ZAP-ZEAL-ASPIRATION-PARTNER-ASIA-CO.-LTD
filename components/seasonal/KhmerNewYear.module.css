@@ -1,0 +1,188 @@
+/* Khmer New Year ("Elegant Cambodian Celebration") seasonal accents.
+   Decorative palette only:
+   - Champagne Gold: #C49A52
+   - Warm Ivory:     #F5F2EA
+   - Charcoal:       #252B29
+   - Festive Red:    #A94438
+   Never alters page backgrounds, typography hierarchy, or brand colors. */
+
+/* Subtle English-only greeting in the header top bar */
+.greetingWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.16rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(37, 43, 41, 0.24);
+  border: 1px solid rgba(196, 154, 82, 0.58);
+  color: #f5f2ea;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.greetingMotif {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  color: #e6c989;
+}
+
+.greetingText {
+  font-family: Georgia, "Times New Roman", "Noto Serif JP", serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #f5f2ea;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Delicate gold Khmer lotus-crown accent near the ZAP logo */
+.logoOrnament {
+  position: absolute;
+  top: -8px;
+  left: 44%;
+  width: 24px;
+  height: 17px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 1.5px rgba(37, 43, 41, 0.22));
+  transition: opacity 0.35s ease;
+}
+
+/* Subtle gold filigree hairline & corner ornaments framing viewport/hero */
+.overlayRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.topGoldRule {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 41;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 154, 82, 0.65) 18%,
+    #e6c989 50%,
+    rgba(196, 154, 82, 0.65) 82%,
+    transparent 100%
+  );
+}
+
+.corner {
+  position: fixed;
+  width: 58px;
+  height: 58px;
+  opacity: 0.56;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s ease;
+}
+
+.cornerTopLeft {
+  top: 106px;
+  left: 12px;
+}
+
+.cornerTopRight {
+  top: 106px;
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+.cornerBottomLeft {
+  bottom: 14px;
+  left: 12px;
+  transform: scaleY(-1);
+  opacity: 0.4;
+}
+
+.sparkleCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+}
+
+/* Tablet & Mobile responsive adjustments */
+@media (max-width: 1023px) {
+  .corner {
+    width: 44px;
+    height: 44px;
+    opacity: 0.46;
+  }
+
+  .cornerTopLeft {
+    top: 96px;
+    left: 8px;
+  }
+
+  .cornerTopRight {
+    top: 96px;
+    right: 8px;
+  }
+
+  .cornerBottomLeft {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .greetingWrap {
+    gap: 0.3rem;
+    padding: 0.14rem 0.5rem;
+    max-width: calc(100vw - 155px);
+  }
+
+  .greetingMotif {
+    width: 9px;
+    height: 9px;
+  }
+
+  .greetingText {
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .logoOrnament {
+    top: -7px;
+    left: 43%;
+    width: 21px;
+    height: 15px;
+  }
+
+  .corner {
+    width: 34px;
+    height: 34px;
+    opacity: 0.4;
+  }
+
+  .cornerTopLeft {
+    top: 92px;
+    left: 6px;
+  }
+
+  .cornerTopRight {
+    top: 92px;
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoOrnament,
+  .corner {
+    transition: none !important;
+  }
+}

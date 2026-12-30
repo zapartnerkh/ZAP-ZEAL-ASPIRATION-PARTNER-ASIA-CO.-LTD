@@ -110,19 +110,20 @@ function createFlake(width, height, randomY, isMobile) {
   };
 }
 
-export default function SeasonalSnow({ enabled = true }) {
+export default function SeasonalSnow({ enabled = true, bypassDateCheck = false }) {
   const canvasRef = useRef(null);
   const [active, setActive] = useState(false);
 
   useEffect(() => {
-    if (!enabled || !isWithinSeason()) {
+    const within = bypassDateCheck || isWithinSeason();
+    if (!enabled || !within) {
       setActive(false);
       return;
     }
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncPreference = () => {
-      setActive(!mediaQuery.matches && isWithinSeason());
+      setActive(!mediaQuery.matches && (bypassDateCheck || isWithinSeason()));
     };
     syncPreference();
 
@@ -132,7 +133,7 @@ export default function SeasonalSnow({ enabled = true }) {
     }
     mediaQuery.addListener(syncPreference);
     return () => mediaQuery.removeListener(syncPreference);
-  }, [enabled]);
+  }, [enabled, bypassDateCheck]);
 
   useEffect(() => {
     if (!active) return;
@@ -184,7 +185,7 @@ export default function SeasonalSnow({ enabled = true }) {
         rafId = null;
         return;
       }
-      if (!isWithinSeason()) {
+      if (!bypassDateCheck && !isWithinSeason()) {
         ctx.clearRect(0, 0, width, height);
         setActive(false);
         return;
@@ -276,12 +277,12 @@ export default function SeasonalSnow({ enabled = true }) {
 
 // Seasonal Santa hat overlay perched on the ZAP header logo peak.
 // Shares the exact same December 31, 2026 expiry and runtime toggle as SeasonalSnow.
-export function SeasonalSantaHat({ enabled = true }) {
+export function SeasonalSantaHat({ enabled = true, bypassDateCheck = false }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(Boolean(enabled) && isWithinSeason());
-  }, [enabled]);
+    setVisible(Boolean(enabled) && (bypassDateCheck || isWithinSeason()));
+  }, [enabled, bypassDateCheck]);
 
   if (!visible) return null;
 

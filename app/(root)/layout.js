@@ -2,7 +2,8 @@ import "../globals.css";
 import Header from "../../components/Header";
 import CookieConsent from "../../components/CookieConsent";
 import SupportWidget from "../../components/SupportWidget";
-import SeasonalSnow from "../../components/SeasonalSnow";
+import SeasonalProvider from "../../components/seasonal/SeasonalProvider";
+import { resolveServerSeasonalTheme } from "../../lib/seasonal/calendar";
 import footerJa from "../../lib/content/ja/_footer.js";
 
 export const metadata = {
@@ -86,7 +87,7 @@ const orgJsonLd = {
 };
 
 export default function RootEntryLayout({ children }) {
-  const seasonalSnowEnabled = process.env.SEASONAL_SNOW !== "false";
+  const initialSeasonalTheme = resolveServerSeasonalTheme();
   return (
     <html lang="ja">
       <head>
@@ -106,18 +107,19 @@ export default function RootEntryLayout({ children }) {
         />
       </head>
       <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[99999] focus:rounded-lg focus:bg-zap-red focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <Header locale="ja" seasonal={seasonalSnowEnabled} />
-        {children}
-        <div dangerouslySetInnerHTML={{ __html: footerJa }} />
-        <SeasonalSnow enabled={seasonalSnowEnabled} />
-        <CookieConsent locale="ja" />
-        <SupportWidget locale="ja" />
+        <SeasonalProvider initialTheme={initialSeasonalTheme}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[99999] focus:rounded-lg focus:bg-zap-red focus:px-4 focus:py-2 focus:text-white"
+          >
+            Skip to main content
+          </a>
+          <Header locale="ja" />
+          {children}
+          <div dangerouslySetInnerHTML={{ __html: footerJa }} />
+          <CookieConsent locale="ja" />
+          <SupportWidget locale="ja" />
+        </SeasonalProvider>
       </body>
     </html>
   );
