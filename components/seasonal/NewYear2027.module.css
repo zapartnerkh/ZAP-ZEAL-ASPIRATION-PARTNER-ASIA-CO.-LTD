@@ -92,7 +92,7 @@
   pointer-events: none;
 }
 
-/* Centered entrance celebration greeting */
+/* Centered floating celebration graphic with soft blurred night-sky dim so fireworks & text stay crystal clear */
 .centerBackdrop {
   position: fixed;
   inset: 0;
@@ -103,10 +103,12 @@
   padding: 20px;
   background: radial-gradient(
     circle at center,
-    rgba(37, 43, 41, 0.42) 0%,
-    rgba(37, 43, 41, 0.24) 60%,
-    rgba(37, 43, 41, 0.08) 100%
+    rgba(6, 8, 12, 0.82) 0%,
+    rgba(8, 10, 14, 0.74) 55%,
+    rgba(8, 10, 14, 0.62) 100%
   );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   pointer-events: auto;
   opacity: 1;
   transition: opacity 0.65s ease;
@@ -120,22 +122,24 @@
 .centerCard {
   position: relative;
   width: 100%;
-  max-width: 540px;
-  padding: 34px 32px 30px;
-  border-radius: 18px;
-  background: linear-gradient(
-    160deg,
-    rgba(37, 43, 41, 0.92) 0%,
-    rgba(28, 33, 31, 0.94) 100%
-  );
-  border: 1.5px solid rgba(196, 154, 82, 0.72);
-  box-shadow:
-    0 22px 54px rgba(18, 22, 20, 0.36),
-    inset 0 0 0 1px rgba(245, 242, 234, 0.12);
+  max-width: 720px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   text-align: center;
-  color: #f5f2ea;
-  backdrop-filter: blur(8px);
   animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.popupImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  filter: contrast(1.08) saturate(1.15)
+    drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 0 14px rgba(196, 154, 82, 0.45));
 }
 
 @keyframes cardReveal {
@@ -151,20 +155,22 @@
 
 .closeBtn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(196, 154, 82, 0.45);
-  background: rgba(245, 242, 234, 0.08);
+  border: 1px solid rgba(196, 154, 82, 0.65);
+  background: rgba(18, 20, 20, 0.58);
   color: #f5f2ea;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
+  backdrop-filter: blur(4px);
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -207,12 +213,12 @@
 .centerGreeting {
   margin: 0;
   font-family: Georgia, "Times New Roman", "Noto Serif JP", "Noto Serif SC", serif;
-  font-size: clamp(22px, 3.2vw, 31px);
-  font-weight: 700;
+  font-size: clamp(16px, 2.3vw, 21px);
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: #f5f2ea;
-  text-shadow: 0 2px 14px rgba(196, 154, 82, 0.32);
+  text-shadow: 0 1px 10px rgba(196, 154, 82, 0.35);
 }
 
 .centerYearBar {
@@ -274,12 +280,15 @@
   }
 
   .centerCard {
-    padding: 28px 20px 24px;
     border-radius: 14px;
   }
 
+  .popupCaption {
+    padding: 12px 16px 14px;
+  }
+
   .centerGreeting {
-    font-size: 21px;
+    font-size: 15.5px;
   }
 }
 
