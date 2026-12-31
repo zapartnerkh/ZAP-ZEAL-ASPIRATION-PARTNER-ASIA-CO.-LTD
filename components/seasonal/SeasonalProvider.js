@@ -8,6 +8,9 @@ import {
 import SeasonalSnow from "../SeasonalSnow";
 import KhmerNewYear from "./KhmerNewYear";
 import NewYear2027 from "./NewYear2027";
+import SeasonalFestivalOverlay, {
+  isManagedFestivalTheme,
+} from "./SeasonalFestivalOverlay";
 
 const SeasonalContext = createContext({
   activeTheme: null,
@@ -55,6 +58,9 @@ export default function SeasonalProvider({ initialTheme = null, children }) {
       )}
       {activeTheme === SEASONAL_THEME_IDS.NEW_YEAR && <NewYear2027 />}
       {activeTheme === SEASONAL_THEME_IDS.KHMER_NEW_YEAR && <KhmerNewYear />}
+      {isManagedFestivalTheme(activeTheme) && (
+        <SeasonalFestivalOverlay themeId={activeTheme} />
+      )}
     </SeasonalContext.Provider>
   );
 }

@@ -1,11 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import SeasonalGraphicPopup from "./SeasonalGraphicPopup";
 import styles from "./NewYear2027.module.css";
-
-const AUTO_CLOSE_MS = 5500;
-const FADE_DURATION_MS = 650;
 
 const NEW_YEAR_GREETINGS = {
   en: "Happy New Year 2027",
@@ -18,13 +14,6 @@ const NEW_YEAR_IMAGES = {
   ja: "/img/seasonal/new-year-2027-ja.png",
   zh: "/img/seasonal/new-year-2027-zh.png",
 };
-
-function getLocaleFromPath(pathname) {
-  if (!pathname) return "ja";
-  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
-  if (pathname === "/zh" || pathname.startsWith("/zh/")) return "zh";
-  return "ja";
-}
 
 /**
  * Small festive gold sparkle accent positioned delicately near the ZAP logo
@@ -65,104 +54,17 @@ export function NewYearLogoAccent() {
 /**
  * Happy New Year 2027 centered celebration popup:
  * - Displays once per language version per browser session (JA / EN / ZH)
+ * - Celebratory bloom entrance, gentle glow, and one-shot golden star burst
  * - Auto-fades cleanly or dismisses on click / Esc
- * - No background falling fireworks or floating canvas particles
  */
 export default function NewYear2027() {
-  const pathname = usePathname();
-  const locale = getLocaleFromPath(pathname);
-  const greeting = NEW_YEAR_GREETINGS[locale] || NEW_YEAR_GREETINGS.ja;
-  const popupImageSrc = NEW_YEAR_IMAGES[locale] || NEW_YEAR_IMAGES.ja;
-
-  const [showCenter, setShowCenter] = useState(false);
-  const [closing, setClosing] = useState(false);
-  const shownLocaleRef = useRef(null);
-
-  // Show centered greeting only once per language version per browser session.
-  // Navigating to other pages in the same language will not display the popup again.
-  // Uses shownLocaleRef so React StrictMode double-effects in dev do not hide it immediately.
-  useEffect(() => {
-    const storageKey = `zap_ny2027_popup_seen_${locale}`;
-    let alreadySeen = false;
-    try {
-      alreadySeen =
-        shownLocaleRef.current !== locale &&
-        window.sessionStorage.getItem(storageKey) === "1";
-      if (!alreadySeen) {
-        shownLocaleRef.current = locale;
-        window.sessionStorage.setItem(storageKey, "1");
-      }
-    } catch {
-      // If sessionStorage is unavailable, fall back to showing once on mount
-    }
-
-    if (alreadySeen) {
-      setShowCenter(false);
-      setClosing(false);
-      return undefined;
-    }
-
-    setShowCenter(true);
-    setClosing(false);
-
-    const fadeTimer = window.setTimeout(() => setClosing(true), AUTO_CLOSE_MS);
-    const hideTimer = window.setTimeout(
-      () => setShowCenter(false),
-      AUTO_CLOSE_MS + FADE_DURATION_MS
-    );
-
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setClosing(true);
-        window.setTimeout(() => setShowCenter(false), FADE_DURATION_MS);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(hideTimer);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [locale]);
-
-  const dismissCenter = () => {
-    if (closing) return;
-    setClosing(true);
-    window.setTimeout(() => setShowCenter(false), FADE_DURATION_MS);
-  };
-
-  if (!showCenter) return null;
-
   return (
-    <div
-      className={`${styles.centerBackdrop} ${closing ? styles.centerBackdropClosing : ""}`}
-      onClick={dismissCenter}
-      role="dialog"
-      aria-modal="false"
-      aria-label={greeting}
-      data-zap-seasonal-theme="new-year"
-      data-zap-seasonal-center-greeting="new-year"
-    >
-      <div
-        className={styles.centerCard}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          className={styles.closeBtn}
-          onClick={dismissCenter}
-          aria-label="Close greeting"
-        >
-          ×
-        </button>
-        <img
-          src={popupImageSrc}
-          alt={greeting}
-          className={styles.popupImage}
-          data-zap-seasonal-greeting="new-year"
-        />
-      </div>
-    </div>
+    <SeasonalGraphicPopup
+      themeId="new-year"
+      images={NEW_YEAR_IMAGES}
+      labels={NEW_YEAR_GREETINGS}
+      storageKeyPrefix="zap_ny2027_popup_seen"
+      markThemeAttr
+    />
   );
 }

@@ -1,7 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SeasonalGraphicPopup from "./SeasonalGraphicPopup";
 import styles from "./KhmerNewYear.module.css";
+
+const KHMER_POPUP_IMAGES = {
+  en: "/img/seasonal/khmer-new-year-en.png",
+  ja: "/img/seasonal/khmer-new-year-ja.png",
+  zh: "/img/seasonal/khmer-new-year-zh.png",
+};
+
+const KHMER_POPUP_LABELS = {
+  en: "Khmer New Year 2027",
+  ja: "カンボジア新年 2027",
+  zh: "2027 柬埔寨新年快乐",
+};
 
 const DESKTOP_PARTICLES = 20;
 const MOBILE_PARTICLES = 10;
@@ -330,23 +343,30 @@ export default function KhmerNewYear() {
   }, [motionAllowed]);
 
   return (
-    <div
-      className={styles.overlayRoot}
-      aria-hidden="true"
-      data-zap-seasonal-theme="khmer-new-year"
-    >
-      <div className={styles.topGoldRule} />
-      <KhmerCornerFiligree className={`${styles.corner} ${styles.cornerTopLeft}`} />
-      <KhmerCornerFiligree className={`${styles.corner} ${styles.cornerTopRight}`} />
-      <KhmerCornerFiligree className={`${styles.corner} ${styles.cornerBottomLeft}`} />
-      {motionAllowed && (
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          data-zap-seasonal-sparkles="khmer-new-year"
-          className={styles.sparkleCanvas}
-        />
-      )}
-    </div>
+    <>
+      <div
+        className={styles.overlayRoot}
+        aria-hidden="true"
+        data-zap-seasonal-theme="khmer-new-year"
+      >
+        <div className={styles.topGoldRule} />
+        <KhmerCornerFiligree className={`${styles.corner} ${styles.cornerTopLeft}`} />
+        <KhmerCornerFiligree className={`${styles.corner} ${styles.cornerTopRight}`} />
+        <KhmerCornerFiligree className={`${styles.corner} ${styles.cornerBottomLeft}`} />
+        {motionAllowed && (
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            data-zap-seasonal-sparkles="khmer-new-year"
+            className={styles.sparkleCanvas}
+          />
+        )}
+      </div>
+      <SeasonalGraphicPopup
+        themeId="khmer-new-year"
+        images={KHMER_POPUP_IMAGES}
+        labels={KHMER_POPUP_LABELS}
+      />
+    </>
   );
 }

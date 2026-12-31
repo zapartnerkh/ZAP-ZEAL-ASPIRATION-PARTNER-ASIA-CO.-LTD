@@ -8,6 +8,10 @@ import { useSeasonalTheme } from "./seasonal/SeasonalProvider";
 import { SeasonalSantaHat } from "./SeasonalSnow";
 import { KhmerGreetingBadge, KhmerLogoOrnament } from "./seasonal/KhmerNewYear";
 import { NewYearLogoAccent } from "./seasonal/NewYear2027";
+import {
+  SeasonalLogoAccent,
+  isManagedFestivalTheme,
+} from "./seasonal/SeasonalFestivalOverlay";
 
 const FLAGS = {
   ja: (
@@ -107,6 +111,9 @@ export default function Header({ locale }) {
               {isChristmas ? <SeasonalSantaHat enabled bypassDateCheck /> : null}
               {isNewYear ? <NewYearLogoAccent /> : null}
               {isKhmerNewYear ? <KhmerLogoOrnament /> : null}
+              {isManagedFestivalTheme(activeTheme) ? (
+                <SeasonalLogoAccent themeId={activeTheme} />
+              ) : null}
             </span>
             <span className="flex min-w-0 flex-col leading-tight text-neutral-900">
               {locale === "ja" ? (

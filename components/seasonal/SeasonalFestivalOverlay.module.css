@@ -1,0 +1,122 @@
+/* Shared subtle styling for automatic seasonal themes.
+   All decorations are non-blocking (pointer-events: none) and keep
+   ZAP's typography, CTA buttons, navigation, and readability unaffected. */
+
+.overlayRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.topRule {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 41;
+  pointer-events: none;
+}
+
+.corner {
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s ease;
+}
+
+.cornerTopLeft {
+  top: 106px;
+  left: 12px;
+}
+
+.cornerTopRight {
+  top: 106px;
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+.cornerBottomLeft {
+  bottom: 14px;
+  left: 12px;
+  transform: scaleY(-1);
+  opacity: 0.36;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+}
+
+.logoAccent {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 1.5px rgba(37, 43, 41, 0.24));
+  transition: opacity 0.35s ease;
+}
+
+@media (max-width: 1023px) {
+  .corner {
+    width: 42px;
+    height: 42px;
+    opacity: 0.42;
+  }
+
+  .cornerTopLeft {
+    top: 96px;
+    left: 8px;
+  }
+
+  .cornerTopRight {
+    top: 96px;
+    right: 8px;
+  }
+
+  .cornerBottomLeft {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .logoAccent {
+    top: -6px;
+    right: -6px;
+    width: 19px;
+    height: 19px;
+  }
+
+  .corner {
+    width: 32px;
+    height: 32px;
+    opacity: 0.36;
+  }
+
+  .cornerTopLeft {
+    top: 92px;
+    left: 6px;
+  }
+
+  .cornerTopRight {
+    top: 92px;
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner,
+  .logoAccent {
+    transition: none !important;
+  }
+}
