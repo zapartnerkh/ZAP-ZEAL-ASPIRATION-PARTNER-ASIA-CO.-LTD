@@ -31,6 +31,10 @@ const nextConfig = {
       { source: "/:locale/tour-bokor-mountain", destination: "/:locale/service-tours", permanent: true },
       { source: "/:locale/tour-kampot-kep", destination: "/:locale/service-tours", permanent: true },
       { source: "/guest-register", destination: "/guest-register/tabata", permanent: false },
+      { source: "/ja/business-network", destination: "/ja/why-foundation", statusCode: 301 },
+      { source: "/en/business-network", destination: "/en/why-foundation", statusCode: 301 },
+      { source: "/zh/business-network", destination: "/zh/why-foundation", statusCode: 301 },
+      { source: "/business-network", destination: "/ja/why-foundation", statusCode: 301 },
     ];
   },
   async rewrites() {

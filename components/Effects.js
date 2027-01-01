@@ -755,7 +755,7 @@ export default function Effects({ locale, slug }) {
       ) return "tours";
       if (pageSlug === "service-global" || /global|世界|全球/.test(txt)) return "global";
       if (pageSlug === "service-consulting" || /consulting|カンボジア資産|柬埔寨/.test(txt)) return "consulting";
-      if (pageSlug === "partnerships" || pageSlug === "business-network" || /partner|提携|合作/.test(txt)) return "partnerships";
+      if (pageSlug === "partnerships" || /partner|提携|合作/.test(txt)) return "partnerships";
       if (pageSlug === "service-japan" || /japan|日本/.test(txt)) return "japan";
       return "";
     };
@@ -790,7 +790,7 @@ export default function Effects({ locale, slug }) {
           if (/\/(service-tours|tour-)/.test(refPath)) topic = "tours";
           else if (/\/service-global/.test(refPath)) topic = "global";
           else if (/\/service-consulting/.test(refPath)) topic = "consulting";
-          else if (/\/(partnerships|business-network)/.test(refPath)) topic = "partnerships";
+          else if (/\/partnerships/.test(refPath)) topic = "partnerships";
         } catch {}
       }
       const topicIndex = { japan: 0, global: 1, consulting: 2, tours: 3, partnerships: 4 };
