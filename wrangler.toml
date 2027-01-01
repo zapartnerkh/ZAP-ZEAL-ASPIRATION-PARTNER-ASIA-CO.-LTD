@@ -2,6 +2,7 @@ name = "zap-zeal-aspiration-partner-asia-co-ltd"
 main = ".open-next/worker.js"
 compatibility_date = "2025-05-05"
 compatibility_flags = ["nodejs_compat"]
+workers_dev = false
 
 [assets]
 directory = ".open-next/assets"
