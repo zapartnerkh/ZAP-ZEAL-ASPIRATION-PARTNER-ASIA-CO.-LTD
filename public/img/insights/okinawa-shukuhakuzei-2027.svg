@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="沖縄宿泊税 登録期限1月27日 Airbnb・Booking.com設定手順">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe9f7"/>
+      <stop offset="0.62" stop-color="#e8f7ef"/>
+      <stop offset="1" stop-color="#fff3d6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7c9c"/>
+      <stop offset="1" stop-color="#19b3a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <circle cx="1035" cy="105" r="58" fill="#ffb703" opacity="0.9"/>
+  <path d="M0 470 Q300 420 620 462 T1200 448 V630 H0 Z" fill="url(#sea)"/>
+  <path d="M0 505 Q260 472 560 500 T1200 492" fill="none" stroke="#ffffff" stroke-width="7" opacity="0.55"/>
+  <path d="M0 552 Q320 518 660 548 T1200 540" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.4"/>
+  <g>
+    <rect x="800" y="300" width="210" height="150" rx="8" fill="#fffaf0"/>
+    <path d="M772 306 L905 218 L1038 306 Z" fill="#c1443c"/>
+    <rect x="875" y="368" width="58" height="82" fill="#7a4a2b"/>
+    <rect x="822" y="332" width="42" height="42" fill="#8fd0e8"/>
+    <rect x="950" y="332" width="42" height="42" fill="#8fd0e8"/>
+    <rect x="990" y="345" width="150" height="105" rx="8" fill="#ffffff"/>
+    <path d="M968 350 L1065 282 L1162 350 Z" fill="#a9342f"/>
+    <rect x="1040" y="392" width="46" height="58" fill="#7a4a2b"/>
+  </g>
+  <g stroke="#1d7a4f" stroke-width="11" stroke-linecap="round" fill="none">
+    <path d="M735 455 Q725 360 755 300"/>
+    <path d="M755 300 Q700 258 648 282"/>
+    <path d="M755 300 Q735 238 688 218"/>
+    <path d="M755 300 Q790 238 845 232"/>
+    <path d="M755 300 Q815 272 862 300"/>
+  </g>
+  <rect x="56" y="62" width="620" height="386" rx="26" fill="#ffffff" opacity="0.96"/>
+  <rect x="56" y="62" width="620" height="18" rx="9" fill="#0e7c9c"/>
+  <text x="96" y="178" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="82" font-weight="800" fill="#123c4a">沖縄宿泊税</text>
+  <text x="96" y="268" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="58" font-weight="800" fill="#c1443c">登録期限1月27日</text>
+  <text x="96" y="348" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="40" font-weight="700" fill="#123c4a">Airbnb・Booking.com設定手順</text>
+  <text x="96" y="410" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="30" fill="#4b6470">2027年1月1日確認</text>
+  <rect x="0" y="584" width="1200" height="46" fill="#123c4a"/>
+  <text x="600" y="616" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="25" font-weight="700" fill="#ffffff">Airbnb・Booking.com設定手順</text>
+</svg>
