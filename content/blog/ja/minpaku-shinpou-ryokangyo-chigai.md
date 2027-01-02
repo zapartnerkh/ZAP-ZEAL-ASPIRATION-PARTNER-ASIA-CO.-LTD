@@ -32,7 +32,7 @@ date: 2027-01-02
 
 1つ目は手続きです。民泊新法は届出、旅館業は許可、特区民泊は認定です。許可は設備基準などを満たす必要がありますが、その分、日数制限なく営業できます。
 
-2つ目は営業日数です。民泊新法は年間180日が上限で、条例によってはさらに短くなることがあります。毎日営業したい場合は、旅館業の許可や特区民泊の認定を検討することになります。
+2つ目は営業日数です。民泊新法は年間180日が上限で、条例によってはさらに短くなることがあります。毎日営業したい場合は、旅館業の許可や特区民泊の認定を検討することになります。地域ごとの条例や実務もあわせて確認してください。東京では[東京の民泊規制2027](https://zapartner.com/ja/insights/tokyo-minpaku-kisei-2027)と[東京の民泊運営代行会社の比較](https://zapartner.com/ja/insights/tokyo-minpaku-daikou-hikaku-2027)、沖縄では[沖縄の民泊条例と宿泊税](https://zapartner.com/ja/insights/okinawa-minpaku-ordinance-lodging-tax)と[沖縄宿泊税の登録・設定手順](https://zapartner.com/ja/insights/okinawa-shukuhakuzei-2027)、そして[沖縄の民泊運営代行会社の比較](https://zapartner.com/ja/insights/okinawa-minpaku-comparison)が参考になります。
 
 3つ目は育成就労です。2027年4月から始まる育成就労の宿泊分野で対象となるのは、旅館・ホテル営業の許可を受けた施設です。民泊、簡易宿所、下宿は対象外とされています。将来、人材の受け入れまで考えている場合は、この点が大きな分かれ目になります。
 
